@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.lifecycle.LiveData;
 import androidx.room.Query;
 
+import com.example.mammaldex.model.database.daos.SightingDao;
 import com.example.mammaldex.model.database.daos.SpeciesDao;
 import com.example.mammaldex.model.database.entities.Species;
 import com.example.mammaldex.model.database.local.AppDatabase;
@@ -20,11 +21,13 @@ import java.util.concurrent.Executors;
  */
 public class Repository {
     private final SpeciesDao speciesDao;
+    private final SightingDao sightingDao;
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Context context;
     public Repository(AppDatabase db, Context context){
         this.speciesDao = db.speciesDao();
         this.context = context.getApplicationContext();
+        this.sightingDao = db.sightingDao();
     }
 
     //Getters and setters
@@ -95,12 +98,10 @@ public class Repository {
 
     public void setSeenTrue(String name) {
         executorService.execute(() -> speciesDao.updateSeen(name, 1));
-        SyncScheduler.scheduleSync(context);
     }
 
     public void setSeenFalse(String name) {
         executorService.execute(() -> speciesDao.updateSeen(name, 0));
-        SyncScheduler.scheduleSync(context);
     }
 
 }
