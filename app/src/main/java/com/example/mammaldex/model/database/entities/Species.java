@@ -2,7 +2,6 @@ package com.example.mammaldex.model.database.entities;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
-import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
@@ -36,7 +35,7 @@ public class Species {
     @ColumnInfo(name = "image_path")
     private String imagePath;
     @ColumnInfo(name = "seen")
-    private int seen;
+    private long seen;
     @ColumnInfo(name = "updated_at")
     private Long updatedAt;
     @ColumnInfo(name = "sync_status")
@@ -90,11 +89,11 @@ public class Species {
         return imagePath;
     }
 
-    public int getSeen() {
+    public long getSeen() {
         return seen;
     }
 
-    public void setSeen(int seen) {
+    public void setSeen(long seen) {
         this.seen = seen;
     }
 
