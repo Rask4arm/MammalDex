@@ -26,6 +26,7 @@ public class Repository {
     private final Context context;
     public Repository(AppDatabase db, Context context){
         this.speciesDao = db.speciesDao();
+        this.context = context.getApplicationContext();
         this.sightingDao = db.sightingDao();
     }
 
@@ -97,12 +98,10 @@ public class Repository {
 
     public void setSeenTrue(String name) {
         executorService.execute(() -> speciesDao.updateSeen(name, 1));
-        SyncScheduler.scheduleSync(context);
     }
 
     public void setSeenFalse(String name) {
         executorService.execute(() -> speciesDao.updateSeen(name, 0));
-        SyncScheduler.scheduleSync(context);
     }
 
 }

@@ -18,4 +18,5 @@ public class Constants {
     public static final String KEY_SEEN = "seen";
     public static final String KEY_SYNC_STATUS = "sync_status";
     public static final String KEY_UPDATED_AT = "updated_at";
+    public static final String KEY_DOCUMENT_ID = "documentid";
 }
