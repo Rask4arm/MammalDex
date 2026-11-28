@@ -6,6 +6,9 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mammaldex.model.Repository;
 
+/**
+ * Factory to Create the SpeciesViewModel with the repository in the constructor
+ */
 public class SpeciesViewModelFactory implements ViewModelProvider.Factory {
     private final Repository repository;
 
