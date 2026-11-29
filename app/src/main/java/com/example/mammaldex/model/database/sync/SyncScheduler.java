@@ -12,6 +12,10 @@ import androidx.work.WorkManager;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Class to schedule sync between local database and Firebase
+ * both on demand and every 15 minutes
+ */
 public class SyncScheduler {
     public static void scheduleSync(Context context) {
 

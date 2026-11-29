@@ -1,12 +1,12 @@
 package com.example.mammaldex.model.database.daos;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.example.mammaldex.model.database.entities.Sighting;
-import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
 
@@ -26,6 +26,9 @@ public interface SightingDao {
      */
     @Query("SELECT * FROM sighting")
     List<Sighting> getAll();
+
+    @Query("SELECT * FROM sighting WHERE species_id = :speciesID")
+    LiveData<List<Sighting>> getSightingBySpecies(Long speciesID);
 
     @Query("SELECT * FROM sighting WHERE id = :id")
     Sighting getById(long id);

@@ -1,27 +1,39 @@
 package com.example.mammaldex.viewModels;
 
-import android.util.Log;
+import android.util.Pair;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 
+import com.example.mammaldex.FilterLevel;
 import com.example.mammaldex.model.Repository;
 import com.example.mammaldex.model.TaxonomicGroupingObject;
+import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SpeciesViewModel extends ViewModel {
     private final Repository repository;
     private final LiveData<List<Species>> species;
-    private final MutableLiveData<String> filter = new MutableLiveData<>("");
+    private FilterLevel filterLevel;
     private final MutableLiveData<String> search = new MutableLiveData<>("");
+    private final MediatorLiveData<Pair<String, String>> filteredSearch = new MediatorLiveData<>();
+    private final MutableLiveData<String> filterText = new MutableLiveData<>("");
+    private final MutableLiveData<String> selectedOrder = new MutableLiveData<>("");
+    private final MutableLiveData<String> selectedFamily = new MutableLiveData<>("");
+    private final LiveData<List<String>> familyOptions;
+    private final LiveData<List<String>> genusOptions;
+
+    private final MediatorLiveData<Pair<String, String>> combinedFilter = new MediatorLiveData<>();
 
     /**
      * This constructor sets the repository and creates an observer
-     * that checks for changes in the search. If it finds a search it
+     * that checks for changes in the search or filters. If it finds a search it
      * gets the species in the MammalDex database that contain
      * the passed string pattern. It checks the available scientific (Latin),
      * common, and other names to ensure a complete search.
@@ -29,22 +41,55 @@ public class SpeciesViewModel extends ViewModel {
      */
     public SpeciesViewModel(Repository repository){
         this.repository = repository;
-        //observer that triggers when the search text changes
+        // Sets a listener for the family options in the filter popup
+        familyOptions = Transformations.switchMap(selectedOrder, order ->
+                (order == null || order.isEmpty())
+                        ? new MutableLiveData<>(new ArrayList<>())
+                        : repository.getDistinctFamilies(order));
+        // Sets a listener for the genus options in the filter popup
+        genusOptions = Transformations.switchMap(selectedFamily, family ->
+                (family == null || family.isEmpty())
+                        ? new MutableLiveData<>(new ArrayList<>())
+                        : repository.getDistinctGenera(family));
+        // Initializes filtered search criteria before assigning listener
+        filteredSearch.setValue(new Pair<>("", ""));
+        filteredSearch.addSource(filterText, f ->
+                filteredSearch.setValue(new Pair<>(search.getValue(), f)));
+        filteredSearch.addSource(search, s ->
+                filteredSearch.setValue(new Pair<>(s, filterText.getValue())));
+        // Sets the listener for assigning the species field based on the user's selected filter options
         this.species = Transformations.switchMap(
-                search,
-                s -> {
-                    if (filter.getValue() == null || filter.getValue().trim().isEmpty()) {
-                        if (s == null || s.trim().isEmpty()) {
+                filteredSearch,
+                combined -> {  // If no filter option(s) is selected
+                    String searchText = combined.first;
+                    String filterText = combined.second;
+                    if (filterText == null || filterText.isEmpty()) {
+                        if (searchText == null || searchText.trim().isEmpty()) {
                             return repository.getSortedSpeciesNamesWith("");
                         } else {
-                            return repository.getSortedSpeciesNamesWith(s);
+                            return repository.getSortedSpeciesNamesWith(searchText);
                         }
-                    }
-                    else {
-                        if (s == null || s.trim().isEmpty()) {
-                            return repository.getSortedSpeciesByOrderWhere("", filter.getValue());
+                    } else {    // at least one filter option is selected
+                        if (filterLevel == FilterLevel.ORDER) {
+                            if (searchText == null || searchText.trim().isEmpty()) {
+                                return repository.getSortedSpeciesByOrderWhere("", filterText);
+                            } else {
+                                return repository.getSortedSpeciesByOrderWhere(searchText, filterText);
+                            }
+                        } else if (filterLevel == FilterLevel.FAMILY) {
+                            if (searchText == null || searchText.trim().isEmpty()) {
+                                return repository.getSortedSpeciesByFamilyWhere("", filterText);
+                            } else {
+                                return repository.getSortedSpeciesByFamilyWhere(searchText, filterText);
+                            }
+                        } else if (filterLevel == FilterLevel.GENUS) {
+                            if (searchText == null || searchText.trim().isEmpty()) {
+                                return repository.getSortedSpeciesByGenusWhere("", filterText);
+                            } else {
+                                return repository.getSortedSpeciesByGenusWhere(searchText, filterText);
+                            }
                         } else {
-                            return repository.getSortedSpeciesByOrderWhere(s, filter.getValue());
+                            return repository.getSortedSpeciesNamesWith("");
                         }
                     }
                 }
@@ -52,13 +97,12 @@ public class SpeciesViewModel extends ViewModel {
     }
 
     /**
-     * This method gets all species of a given family from the local database through
-     * the application's data repository.
-     * @param family a String representing the target family
-     * @return a LiveData object with a list of species of the given family.
+     * This method resets the order and family selections when the
+     * filter popup window is created.
      */
-    public LiveData<List<Species>> getAllSpeciesByFamily(String family) {
-        return repository.getAllSpeciesByFamily(family);
+    public void clearSelections() {
+        selectedOrder.setValue("");
+        selectedFamily.setValue("");
     }
 
     /**
@@ -69,16 +113,6 @@ public class SpeciesViewModel extends ViewModel {
      */
     public LiveData<List<Species>> getAllSpeciesByGenus(String genus) {
         return repository.getAllSpeciesByGenus(genus);
-    }
-
-    /**
-     * This method gets all species of a given order from the local database through
-     * the application's data repository.
-     * @param order a String representing the target order
-     * @return a LiveData object with a list of species of the given order.
-     */
-    public LiveData<List<Species>> getAllSpeciesByOrder(String order) {
-        return repository.getAllSpeciesByOrder(order);
     }
 
     /**
@@ -110,28 +144,6 @@ public class SpeciesViewModel extends ViewModel {
      */
     public LiveData<List<TaxonomicGroupingObject>> getDistinctOrdersInfo() {
         return repository.getDistinctOrdersInfo();
-    }
-
-    /**
-     * This method gets all the unique family names in the local database from the
-     * species table with the given order.
-     * @param order the target order for families to belong to.
-     * @return a LiveData object with a list of all unique family names as strings
-     * with the specified order.
-     */
-    public LiveData<List<String>> getDistinctFamilies(String order) {
-        return repository.getDistinctFamilies(order);
-    }
-
-    /**
-     * This method gets all the unique genera names in the local database from the
-     * species table with the given family.
-     * @param family the target order for families to belong to.
-     * @return a LiveData object with a list of all unique family names as strings
-     * with the specified family.
-     */
-    public LiveData<List<String>> getDistinctGenera(String family) {
-        return repository.getDistinctGenera(family);
     }
 
     /**
@@ -214,6 +226,14 @@ public class SpeciesViewModel extends ViewModel {
         return repository.getSortedSpeciesByGenusWhere(pattern, order);
     }
 
+    public LiveData<List<String>> getFamilyOptions() {
+        return familyOptions;
+    }
+
+    public LiveData<List<String>> getGenusOptions() {
+        return genusOptions;
+    }
+
     /**
      * This method gets a LiveData list of species with common, scientific, and alternative names
      * that include the passed string pattern.
@@ -224,26 +244,55 @@ public class SpeciesViewModel extends ViewModel {
         return repository.getSpeciesBySciName(pattern);
     }
 
+    public LiveData<List<Sighting>> getSpeciesSightings(Long speciesId){
+        return repository.getSightingsBySpecies(speciesId);
+    }
+
     /**
      * Changes the string in the search mutable data so
      * @param searchText the text that you want to search for
      */
-
     public void setSearchText(String searchText) {
         search.setValue(searchText);
     }
 
-    public void setFilter(String filterText) {
-        filter.setValue(filterText);
-        setSearchText(search.getValue());
+    /**
+     * This method sets the information for the current filter in the
+     * view model's fields.
+     * @param filterText the literal, lowercase text of the applied filter
+     * @param filterLevel the level of the filter (NONE, ORDER, FAMILY, GENUS)
+     */
+    public void setFilter(String filterText, FilterLevel filterLevel) {
+        this.filterLevel = filterLevel;
+        this.filterText.setValue(filterText);
     }
 
+    public void setSelectedOrder(String order) {
+        selectedOrder.setValue(order);
+    }
+
+    public void setSelectedFamily(String family) {
+        selectedFamily.setValue(family);
+    }
+
+    /**
+     * This method sets a given species as scene.
+     * @param sci_name the species's scientific (Latin) name
+     */
     public void setSpeciesAsSeen(String sci_name) {
         repository.setSeenTrue(sci_name);
     }
 
+    /**
+     * This method sets a given species as not seen.
+     * @param sci_name the species's scientific (Latin) name
+     */
     public void setSpeciesAsNotSeen(String sci_name) {
         repository.setSeenFalse(sci_name);
+    }
+
+    public void setNewSighting(List<Sighting> newSighting){
+        repository.insertSighting(newSighting);
     }
 
 }

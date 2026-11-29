@@ -35,13 +35,11 @@
 
     </LinearLayout>
 
-    <!-- Content for Each Team Member -->
-    <ScrollView
-        android:id="@+id/devScrollView"
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:text="@string/acknowledgements"
+        android:textSize="20sp"/>
 
-
-    </ScrollView>
 
 </LinearLayout>
