@@ -3,13 +3,11 @@ package com.example.mammaldex.model;
 import android.content.Context;
 
 import androidx.lifecycle.LiveData;
-import androidx.room.Query;
 
 import com.example.mammaldex.model.database.daos.SightingDao;
 import com.example.mammaldex.model.database.daos.SpeciesDao;
 import com.example.mammaldex.model.database.entities.Species;
 import com.example.mammaldex.model.database.local.AppDatabase;
-import com.example.mammaldex.model.database.sync.SyncScheduler;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -47,15 +45,27 @@ public class Repository {
         return speciesDao.getAllSpeciesByOrder(order);
     }
 
-    public LiveData<List<TaxonomicGroupingObject>> getDistinctFamilies(String order) {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctFamiliesInfo(String order) {
+        return speciesDao.getDistinctFamiliesByOrderInfo(order);
+    }
+
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctGeneraInfo(String family) {
+        return speciesDao.getDistinctGeneraByFamilyInfo(family);
+    }
+
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctOrdersInfo() {
+        return speciesDao.getDistinctOrdersInfo();
+    }
+
+    public LiveData<List<String>> getDistinctFamilies(String order) {
         return speciesDao.getDistinctFamiliesByOrder(order);
     }
 
-    public LiveData<List<TaxonomicGroupingObject>> getDistinctGenera(String family) {
+    public LiveData<List<String>> getDistinctGenera(String family) {
         return speciesDao.getDistinctGeneraByFamily(family);
     }
 
-    public LiveData<List<TaxonomicGroupingObject>> getDistinctOrders() {
+    public LiveData<List<String>> getDistinctOrders() {
         return speciesDao.getDistinctOrders();
     }
 
