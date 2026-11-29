@@ -110,11 +110,10 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="20dp"
                 android:text="@string/btn_sign_up"
-                android:textColor="@color/white"
                 android:textSize="20sp"
-                android:textStyle="bold"
                 app:cornerRadius="8sp"
-                android:stateListAnimator="@anim/squish"/>
+                style="@style/button_style"
+                android:autoSizeTextType="uniform"/>
 
             <ProgressBar
                 android:id="@+id/progressBar"

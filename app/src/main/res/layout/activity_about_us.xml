@@ -88,13 +88,13 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Viggo Ringsby"
+                        android:text="@string/viggo_ringsby"
                         android:textStyle="bold"
                         android:textSize="20sp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/viggo_description"
                         android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
@@ -125,13 +125,13 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Ethan Rocklin"
+                        android:text="@string/ethan_rocklin"
                         android:textStyle="bold"
                         android:textSize="20sp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/ethan_description"
                         android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
@@ -162,13 +162,13 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Alan Ruelas-Cordova"
+                        android:text="@string/alan_ruelas"
                         android:textStyle="bold"
                         android:textSize="20sp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/alan_description"
                         android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
@@ -201,13 +201,13 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Jane Whitmore"
+                        android:text="@string/jane_whitmore"
                         android:textStyle="bold"
                         android:textSize="20sp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/jane_description"
                         android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>
@@ -238,13 +238,13 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Gerardo Lopez-Medina"
+                        android:text="@string/gerardo_lopez"
                         android:textStyle="bold"
                         android:textSize="20sp"/>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/gerado_description"
                         android:textSize="12sp"/>
                 </LinearLayout>
             </LinearLayout>

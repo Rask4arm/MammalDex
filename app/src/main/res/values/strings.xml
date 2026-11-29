@@ -25,4 +25,14 @@
     <string name="filter_common">Common Name</string>
     <string name="filter_scientific">Scientific Name</string>
     <string name="filter_other">Other Names</string>
+    <string name="viggo_ringsby">Viggo Ringsby</string>
+    <string name="viggo_description">Words</string>
+    <string name="ethan_rocklin">Ethan Rocklin</string>
+    <string name="ethan_description">Words</string>
+    <string name="alan_ruelas">Alan Ruelas-Cordova</string>
+    <string name="alan_description">Words</string>
+    <string name="jane_whitmore">Jane Whitmore</string>
+    <string name="jane_description">Words</string>
+    <string name="gerardo_lopez">Gerardo Lopez-Medina</string>
+    <string name="gerado_description">Words</string>
 </resources>

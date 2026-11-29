@@ -127,11 +127,10 @@
             android:layout_height="50dp"
             android:layout_gravity="center_vertical"
             android:layout_margin="20dp"
-            android:backgroundTint="@color/background_filter_btn"
             android:text="Get Location"
             android:textSize="20sp"
+            style="@style/button_style"
             android:autoSizeTextType="uniform"
-            android:maxLines="1"
             />
 
         <com.google.android.material.button.MaterialButton
@@ -142,9 +141,8 @@
             android:layout_margin="20dp"
             android:text="Add Sighting"
             android:textSize="20sp"
-            android:backgroundTint="@color/background_filter_btn"
-            android:autoSizeTextType="uniform"
-            android:maxLines="1"/>
+            style="@style/button_style"
+            android:autoSizeTextType="uniform"/>
 
 
 
