@@ -95,7 +95,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/viggo_description"
-                        android:textSize="12sp"/>
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -132,7 +132,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ethan_description"
-                        android:textSize="12sp"/>
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -169,7 +169,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/alan_description"
-                        android:textSize="12sp"/>
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -208,7 +208,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/jane_description"
-                        android:textSize="12sp"/>
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -245,7 +245,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/gerado_description"
-                        android:textSize="12sp"/>
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
 
