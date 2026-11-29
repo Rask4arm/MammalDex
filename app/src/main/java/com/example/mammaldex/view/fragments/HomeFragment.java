@@ -158,7 +158,7 @@ public class HomeFragment extends Fragment {
 
         try {
             requireActivity().getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.nav_host_fragment, new SpeciesFragment(speciesId)).commit();
+                    .replace(R.id.nav_host_fragment, new SpeciesFragment(speciesId)).addToBackStack(null).commit();
         } catch (Exception e) {
             System.out.println("Nope" + e);
             throw new RuntimeException(e);

@@ -17,21 +17,38 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.google.android.material.card.MaterialCardView
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                app:strokeColor="#000000"
-                app:strokeWidth="4dp"
-                android:layout_gravity="center">
+                android:layout_height="200dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    app:strokeColor="#000000"
+                    app:strokeWidth="4dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/mammalImageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Image of Mammal"
+                        android:scaleType="centerCrop"/>
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <ImageView
-                    android:id="@+id/mammalImageView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Image of Mammal"
-                    android:scaleType="centerCrop"/>
+                    android:id="@+id/backBtn"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="top|left"
+                    android:layout_margin="10dp"
+                    android:rotation="90"
+                    android:src="@drawable/icon_arrow"
+                    android:tint="@color/back_red"/>
 
-            </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
 
             <TextView
                 android:id="@+id/mammalName"

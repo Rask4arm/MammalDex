@@ -31,5 +31,6 @@
     <!-- Navigation colors -->
     <color name="nav_gray">#A6ACA6</color>
     <color name="selected_green">#c2e8c1</color>
+    <color name="back_red">#DBAEAE</color>
 
 </resources>
