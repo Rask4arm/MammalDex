@@ -37,7 +37,7 @@ public class Species {
     @ColumnInfo(name = "seen")
     private long seen;
     @ColumnInfo(name = "updated_at")
-    private Long updatedAt;
+    private String updatedAt;
     @ColumnInfo(name = "sync_status")
     private String syncStatus;
 
@@ -97,7 +97,7 @@ public class Species {
         this.seen = seen;
     }
 
-    public Long getUpdatedAt() {
+    public String getUpdatedAt() {
         return updatedAt;
     }
 
@@ -111,7 +111,7 @@ public class Species {
         this.imagePath = imagePath;
     }
 
-    public void setUpdatedAt(Long updatedAt) {
+    public void setUpdatedAt(String updatedAt) {
         this.updatedAt = updatedAt;
     }
 

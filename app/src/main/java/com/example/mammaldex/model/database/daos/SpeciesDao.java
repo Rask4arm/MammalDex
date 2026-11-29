@@ -26,8 +26,13 @@ public interface SpeciesDao {
      * This method gets all species in the local database from the species table.
      * @return a LiveData object with a list of all species.
      */
+
     @Query("SELECT * FROM species")
-    LiveData<List<Species>> getAll();
+    List<Species> getAll();
+
+
+    @Query("SELECT * FROM species WHERE seen = 1")
+    List<Species> getBySeen();
 
     /**
      * This method gets all species in the local database from the species table
