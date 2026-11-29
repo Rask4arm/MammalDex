@@ -202,6 +202,7 @@ public class SearchFragment extends Fragment {
                     .getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.nav_host_fragment, new SpeciesFragment(speciesId))
+                    .addToBackStack(null)
                     .commit();
         } catch (Exception e) {
             Log.d("ERROR", String.valueOf(e));

@@ -44,7 +44,7 @@
         android:layout_height="50dp"
         android:gravity="center"
         android:text="Filter Species:"
-        android:textStyle="bold"
+        android:fontFamily="@font/title_font"
         android:textSize="20sp" />
 
     <LinearLayout
@@ -59,7 +59,7 @@
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:text="Order:"
-            android:textStyle="bold"
+            android:fontFamily="@font/title_font"
             android:textSize="20sp" />
 
         <Spinner
@@ -82,7 +82,7 @@
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:text="Family: "
-            android:textStyle="bold"
+            android:fontFamily="@font/title_font"
             android:textSize="20sp"/>
 
         <Spinner
@@ -106,7 +106,7 @@
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:text="Genus: "
-            android:textStyle="bold"
+            android:fontFamily="@font/title_font"
             android:textSize="20sp"/>
 
         <Spinner

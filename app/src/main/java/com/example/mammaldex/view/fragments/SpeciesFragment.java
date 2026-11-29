@@ -84,6 +84,9 @@ public class SpeciesFragment extends Fragment {
         sightAdapter = new SightedViewAdapter();
         setRecyclerViewConfigs(view);
 
+        //Set back button
+        navigateBack();
+
         //TODO USING TEST OBJECT
         sightAdapter.setTest();
 
@@ -224,6 +227,15 @@ public class SpeciesFragment extends Fragment {
         // Creates a grid layout so the mammal cards are in two columns
         binding.sightedList.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.sightedList.setAdapter(sightAdapter);
+    }
+
+    /**
+     * This method sets a click listener to the back button
+     */
+    private void navigateBack(){
+        binding.backBtn.setOnClickListener(v -> {
+            getParentFragmentManager().popBackStack();
+        });
     }
 
 
