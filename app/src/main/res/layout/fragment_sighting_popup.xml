@@ -129,22 +129,27 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGetLocation"
-                android:layout_width="150dp"
+                android:layout_width="0dp"
                 android:layout_height="50dp"
+                android:layout_weight="2"
                 android:layout_gravity="center_vertical"
-                android:layout_margin="20dp"
                 android:text="Get Location"
                 android:textSize="20sp"
                 style="@style/button_style"
                 android:autoSizeTextType="uniform"
                 />
 
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"/>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddSighting"
-                android:layout_width="150dp"
+                android:layout_width="0dp"
                 android:layout_height="50dp"
+                android:layout_weight="2"
                 android:layout_gravity="center_horizontal"
-                android:layout_margin="20dp"
                 android:text="Add Sighting"
                 android:textSize="20sp"
                 style="@style/button_style"
