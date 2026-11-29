@@ -9,6 +9,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.mammaldex.databinding.ActivityLoginBinding;
+import com.example.mammaldex.model.Repository;
+import com.example.mammaldex.model.database.entities.Sighting;
+import com.example.mammaldex.model.database.entities.Species;
 import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -56,6 +59,7 @@ public class LoginActivity extends AppCompatActivity {
     private void signIn() {
         loading(true);
 
+        // this is left here until database sync worker is doing its thing
         FirebaseFirestore database = FirebaseFirestore.getInstance();
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .whereEqualTo(Constants.KEY_EMAIL, binding.inputEmail.getText().toString())
@@ -77,6 +81,9 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 });
     }
+
+    // commit comment for file change
+
 
     /**
      * Checks if the edit views have valid inputs
