@@ -52,7 +52,6 @@
         android:orientation="horizontal"
         android:layout_margin="5dp">
 
-
         <TextView
             android:layout_width="110dp"
             android:layout_height="match_parent"

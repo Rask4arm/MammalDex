@@ -29,6 +29,8 @@ public class SpeciesViewModel extends ViewModel {
     private final LiveData<List<String>> familyOptions;
     private final LiveData<List<String>> genusOptions;
 
+    private final MediatorLiveData<Pair<String, String>> combinedFilter = new MediatorLiveData<>();
+
     /**
      * This constructor sets the repository and creates an observer
      * that checks for changes in the search or filters. If it finds a search it
