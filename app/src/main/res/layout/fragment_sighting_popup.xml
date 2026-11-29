@@ -1,156 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:elevation="8dp"
-    android:padding="20dp"
-    android:orientation="vertical"
-    android:background="@drawable/background_filter_popup">
+    android:layout_height="match_parent"
+    android:background="#80000000"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="10dp">
+        android:layout_marginTop="50dp"
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:elevation="8dp"
+        android:padding="20dp"
+        android:orientation="vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@drawable/background_filter_popup">
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="10dp">
 
-        <ImageView
-            android:id="@+id/btnCloseSight"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginEnd="10dp"
-            android:src="@drawable/icon_close"
-            android:contentDescription="Exit Button"
-            app:tint="@color/exit_button"
-            android:clickable="true"
-            android:focusable="true"/>
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
+            <ImageView
+                android:id="@+id/btnCloseSight"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="10dp"
+                android:src="@drawable/icon_close"
+                android:contentDescription="Exit Button"
+                app:tint="@color/exit_button"
+                android:clickable="true"
+                android:focusable="true"/>
 
-
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:gravity="center"
-        android:text="Add Sighting"
-        android:fontFamily="@font/title_font"
-        android:textSize="20sp"
-        />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="horizontal"
-        android:layout_margin="5dp">
+        </LinearLayout>
 
         <TextView
-            android:layout_width="110dp"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:layout_marginEnd="5dp"
-            android:text="Latitude:"
-            android:textSize="16sp"
-            android:autoSizeTextType="uniform"
-            android:maxLines="1"
-            android:fontFamily="@font/title_font"/>
-
-        <EditText
-            android:id="@+id/inputLatitude"
-            android:layout_width="230dp"
-            android:layout_height="25dp"
-            android:layout_marginEnd="3dp"
-            android:layout_gravity="center"
-            android:gravity="start|center_vertical"
-            android:textAlignment="viewStart"
-            android:hint="Latitude"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            style="@style/input_field_popup"/>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="horizontal"
-        android:layout_margin="5dp">
-
-
-        <TextView
-            android:layout_width="110dp"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:layout_marginEnd="5dp"
-            android:text="Longitude: "
-            android:fontFamily="@font/title_font"
-            android:textSize="16sp"
-            android:autoSizeTextType="uniform"
-            android:maxLines="1"/>
-
-
-
-        <EditText
-            android:id="@+id/inputLongitude"
-            android:layout_width="230dp"
-            android:layout_height="25dp"
-            android:layout_gravity="center"
-            android:layout_marginEnd="3dp"
-            android:hint="Longitude"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            style="@style/input_field_popup"/>
-
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:orientation="horizontal"
-        android:layout_margin="5dp">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGetLocation"
-            android:layout_width="150dp"
+            android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_gravity="center_vertical"
-            android:layout_margin="20dp"
-            android:text="Get Location"
+            android:gravity="center"
+            android:text="Add Sighting"
+            android:fontFamily="@font/title_font"
             android:textSize="20sp"
-            style="@style/button_style"
-            android:autoSizeTextType="uniform"
             />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddSighting"
-            android:layout_width="150dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_gravity="center_horizontal"
-            android:layout_margin="20dp"
-            android:text="Add Sighting"
-            android:textSize="20sp"
-            style="@style/button_style"
-            android:autoSizeTextType="uniform"/>
+            android:orientation="horizontal"
+            android:layout_margin="5dp">
 
+            <TextView
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="5dp"
+                android:text="Latitude:"
+                android:textSize="16sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="1"
+                android:fontFamily="@font/title_font"/>
 
+            <EditText
+                android:id="@+id/inputLatitude"
+                android:layout_width="230dp"
+                android:layout_height="25dp"
+                android:layout_marginEnd="3dp"
+                android:layout_gravity="center"
+                android:gravity="start|center_vertical"
+                android:textAlignment="viewStart"
+                android:hint="Latitude"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                style="@style/input_field_popup"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:layout_margin="5dp">
+
+            <TextView
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="5dp"
+                android:text="Longitude: "
+                android:fontFamily="@font/title_font"
+                android:textSize="16sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="1"/>
+
+            <EditText
+                android:id="@+id/inputLongitude"
+                android:layout_width="230dp"
+                android:layout_height="25dp"
+                android:layout_gravity="center"
+                android:layout_marginEnd="3dp"
+                android:hint="Longitude"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                style="@style/input_field_popup"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal"
+            android:layout_margin="5dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGetLocation"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:layout_margin="20dp"
+                android:text="Get Location"
+                android:textSize="20sp"
+                style="@style/button_style"
+                android:autoSizeTextType="uniform"
+                />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddSighting"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_margin="20dp"
+                android:text="Add Sighting"
+                android:textSize="20sp"
+                style="@style/button_style"
+                android:autoSizeTextType="uniform"/>
+
+        </LinearLayout>
 
     </LinearLayout>
 
-
-
-
-
-
-
-</LinearLayout>
+</FrameLayout>

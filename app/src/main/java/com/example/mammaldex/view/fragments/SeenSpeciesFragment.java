@@ -89,6 +89,8 @@ public class SeenSpeciesFragment extends Fragment {
             createSighting();
         });
 
+        binding.getRoot().setOnClickListener(view -> closePopup());
+
     }
 
     /**
