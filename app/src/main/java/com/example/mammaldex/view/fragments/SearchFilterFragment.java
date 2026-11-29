@@ -1,33 +1,37 @@
 package com.example.mammaldex.view.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.mammaldex.FilterLevel;
 import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.FragmentSearchFilterBinding;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 
 public class SearchFilterFragment extends Fragment {
 
     private FragmentSearchFilterBinding binding;
-    private String familySelected;
-    private String genusSelected;
-    private String orderSelected;
     private SpeciesViewModel viewModel;
+    private static final String NONE = "[none]";
 
     public SearchFilterFragment() {
-        super(R.layout.fragment_search_filter); // your filter XML's filename
+        super(R.layout.fragment_search_filter);
     }
 
     /**
@@ -42,9 +46,11 @@ public class SearchFilterFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentSearchFilterBinding.bind(view);
+        hideKeyboard();
         setFields();
+        viewModel.clearSelections();    // popup allows starts with [none] for its values
         setListeners();
-        populateOrderSpinner();
+        observeSpinnerData();
         // Disables spinners until previous filter option is selected
         binding.familySpinner.setEnabled(false);
         binding.genusSpinner.setEnabled(false);
@@ -62,65 +68,42 @@ public class SearchFilterFragment extends Fragment {
     private void setListeners() {
         binding.btnApply.setOnClickListener(this::filterResults);
         binding.btnCloseFilter.setOnClickListener(v -> closePopup());
+        binding.getRoot().setOnClickListener(v -> closePopup());
         setOrderSpinnerListener();
         setFamilySpinnerListener();
-        setGenusSpinnerListener();
     }
 
     /**
-     * This method sets the selection listeners for the family spinner during the
-     * fragment's instantiation.
-     */
-    private void setFamilySpinnerListener() {
-        binding.familySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                familySelected = parent.getItemAtPosition(position).toString();
-                populateGenusSpinner(familySelected);
-                if (position != 0) {
-                    binding.genusSpinner.setEnabled(true);
-                } else {
-                    binding.genusSpinner.setEnabled(false);
-                }
-            }
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {}
-        });
-    }
-
-    /**
-     * This method sets the selection listeners for the genus spinner during the
-     * fragment's instantiation.
-     */
-    private void setGenusSpinnerListener() {
-        binding.genusSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                genusSelected = parent.getItemAtPosition(position).toString();
-            }
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {}
-        });
-    }
-
-    /**
-     * This method sets the selection listeners for the order spinner during the
-     * fragment's instantiation.
+     * This method sets the listeners for the order spinner when the
+     * user selects an option.
      */
     private void setOrderSpinnerListener() {
         binding.orderSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                orderSelected = parent.getItemAtPosition(position).toString();
-                populateFamilySpinner(orderSelected);
-                if (position != 0) {
-                    binding.familySpinner.setEnabled(true);
-                } else {
-                    binding.familySpinner.setEnabled(false);
-                }
+            public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                boolean hasOrder = position != 0;
+                viewModel.setSelectedFamily("");   // a new order invalidates the family
+                viewModel.setSelectedOrder(hasOrder ? parent.getItemAtPosition(position).toString() : "");
+                binding.familySpinner.setEnabled(hasOrder);
+                binding.genusSpinner.setEnabled(false);
             }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+    }
+
+    /**
+     * This method sets the listeners for the family spinner when the
+     * user selects an option.
+     */
+    private void setFamilySpinnerListener() {
+        binding.familySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {}
+            public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                boolean hasFamily = position != 0;
+                viewModel.setSelectedFamily(hasFamily ? parent.getItemAtPosition(position).toString() : "");
+                binding.genusSpinner.setEnabled(hasFamily);
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
         });
     }
 
@@ -129,7 +112,8 @@ public class SearchFilterFragment extends Fragment {
      */
     private void setFields() {
         MammalDexApp app = (MammalDexApp) requireActivity().getApplication();
-        viewModel = new ViewModelProvider(this, new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
+        viewModel = new ViewModelProvider(requireParentFragment(),
+                new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
     }
 
     /**
@@ -140,97 +124,83 @@ public class SearchFilterFragment extends Fragment {
     }
 
     /**
-     * 
-     */
-    private void disableDropdown() {
-
-    }
-
-    /**
-     *
-     * @param view
+     * This method
+     * @param view the View object (Apply Filter button)
      */
     private void filterResults(View view) {
         // Sets the selected filter options
-        String orderText = (String) binding.orderSpinner.getSelectedItem();
-        String familyText = (String) binding.familySpinner.getSelectedItem();
-        String genusText = (String) binding.genusSpinner.getSelectedItem();
+        String order  = binding.orderSpinner.getSelectedItem().toString();
+        String family = binding.familySpinner.getSelectedItem().toString();
+        String genus  = binding.genusSpinner.getSelectedItem().toString();
         // Filters search results by lowest filter category
-        if (orderText.isEmpty()) {      // Filters are empty
-            viewModel.setFilter("");
-        } else if (familyText.isEmpty()) {      // Order must have a non-empty value
-            viewModel.setFilter(orderText);
-        } else if (genusText.isEmpty()) {       // Family must have a non-empty value
-            viewModel.setFilter(familyText);
-        } else {                                // Genus must have a non-empty value
-            viewModel.setFilter(genusText);
+        if (order.equals(NONE)) {      // Filters are empty
+            viewModel.setFilter("", FilterLevel.NONE);
+        }
+        // Order must have a non-empty value
+        else if (family.equals(NONE)) {
+            viewModel.setFilter(order, FilterLevel.ORDER);
+        }
+        // Family must have a non-empty value
+        else if (genus.equals(NONE)) {
+            viewModel.setFilter(family, FilterLevel.FAMILY);
+        }
+        // Genus must have a non-empty value
+        else {
+            viewModel.setFilter(genus, FilterLevel.GENUS);
         }
         closePopup();
     }
 
     /**
-     * This method populates the genus dropdown with all the genera that belong
-     * to the selected order. The options are displayed in alphabetical order.
-     * @param orderSelected the previously selected order
+     * This method hides the device's on-screen keyboard if it is
+     * already active.
      */
-    private void populateFamilySpinner(String orderSelected) {
-        viewModel.getDistinctFamiliesByOrder(orderSelected).observe(getViewLifecycleOwner(), families -> {
-            if (families == null) {
-                return;
-            }
-            // Sorts orders alphabetically and configures the spinner's adapter
-            families.sort(Comparator.naturalOrder());
-            families.add(0, "[none]");
-            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                    requireContext(),
-                    android.R.layout.simple_spinner_item,
-                    families);
-            spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            binding.familySpinner.setAdapter(spinnerAdapter);
-        });
+    private void hideKeyboard() {
+        View focused = requireActivity().getCurrentFocus();
+        if (focused == null) {
+            focused = requireView();
+        }
+        InputMethodManager imm = (InputMethodManager)
+                requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(focused.getWindowToken(), 0);
+        focused.clearFocus();
     }
 
     /**
-     * This method populates the genus dropdown with all the genera that belong
-     * to the selected family. The options are displayed in alphabetical order.
-     * @param familySelected the previously selected family
+     * This method observes the data needed for each filter spinners and calls a setter
+     * method for populating the spinners with appropriate options based on what filters
+     * the user previously selected.
      */
-    private void populateGenusSpinner(String familySelected) {
-        viewModel.getDistinctGeneraByFamily(familySelected).observe(getViewLifecycleOwner(), genera -> {
-            if (genera == null) {
-                return;
-            }
-            // Sorts orders alphabetically and configures the spinner's adapter
-            genera.sort(Comparator.naturalOrder());
-            genera.add(0, "[none]");
-            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                    requireContext(),
-                    android.R.layout.simple_spinner_item,
-                    genera);
-            spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            binding.genusSpinner.setAdapter(spinnerAdapter);
-        });
+    private void observeSpinnerData() {
+        viewModel.getDistinctOrders().observe(getViewLifecycleOwner(),
+                orders -> setSpinnerOptions(binding.orderSpinner, orders));
+        viewModel.getFamilyOptions().observe(getViewLifecycleOwner(),
+                families -> setSpinnerOptions(binding.familySpinner, families));
+        viewModel.getGenusOptions().observe(getViewLifecycleOwner(),
+                genera -> setSpinnerOptions(binding.genusSpinner, genera));
     }
 
     /**
-     * This method populates the order dropdown with all distinct orders in
-     * alphabetical order.
+     * This method populated a specified filter spinner with options that align with the
+     * user's previously selected options.
+     * @param spinner the targeted spinner to populate with options
+     * @param data a LiveData object containing the appropriate options for the spinner
+     *             based on the previously selected filter options
      */
-    private void populateOrderSpinner() {
-        viewModel.getDistinctOrders().observe(getViewLifecycleOwner(), orders -> {
-            if (orders == null) {
-                return;
-            }
-            // Sorts orders alphabetically and configures the spinner's adapter
-            orders.sort(Comparator.naturalOrder());
-            orders.add(0, "[none]");
-            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                    requireContext(),
-                    android.R.layout.simple_spinner_item,
-                    orders);
-            spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            binding.orderSpinner.setAdapter(spinnerAdapter);
-        });
+    private void setSpinnerOptions(Spinner spinner, List<String> data) {
+        if (data == null) {
+            return;
+        }
+        // A copy of the LiveData so it is not mutated
+        List<String> options = new ArrayList<>(data);
+        // Alphabetically sorts options and places a reset (none) option as the first item
+        options.sort(Comparator.naturalOrder());
+        options.add(0, NONE);
+        // Configures and sets the spinner's adapter
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                requireContext(), android.R.layout.simple_spinner_item, options);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
     }
 
 }
