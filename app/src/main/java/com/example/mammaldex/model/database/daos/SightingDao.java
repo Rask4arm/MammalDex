@@ -29,5 +29,25 @@ public interface SightingDao {
 
     @Query("SELECT * FROM sighting WHERE id = :id")
     Sighting getById(long id);
+
+    @Query("SELECT * FROM sighting WHERE species_id = :speciesId")
+    Sighting getBySpeciesId(long speciesId);
+
+    @Query("SELECT * FROM sighting WHERE documentId = :documentId")
+    Sighting getByDocumentId(String documentId);
+
+    @Query("INSERT INTO sighting (documentId, species_id, longitude, latitude, sync_status, updated_at)" +
+            " VALUES (:documentId, :speciesId, :longitude, :latitude, :syncStatus, :updatedAt)")
+    void insert(String documentId, Long speciesId, double longitude, double latitude, String syncStatus, String updatedAt);
+
+    @Query("UPDATE sighting" +
+            " SET documentId = :documentId," +
+            " species_id = :speciesId," +
+            " longitude = :longitude," +
+            " latitude = :latitude," +
+            " sync_status = :syncStatus," +
+            " updated_at = :updatedAt"+
+            " WHERE species_id = :speciesId")
+    void update(Long speciesId, String documentId, double longitude, double latitude, String syncStatus, String updatedAt);
 }
 

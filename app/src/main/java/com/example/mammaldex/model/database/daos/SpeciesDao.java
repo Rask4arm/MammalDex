@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.example.mammaldex.model.TaxonomicGroupingObject;
+import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
@@ -339,5 +340,8 @@ public interface SpeciesDao {
             " updated_at = :updatedAt"+
             " WHERE id = :id")
     void update(Long id, String documentId, Long seen, String syncStatus, String updatedAt);
+
+    @Query("SELECT * FROM species WHERE documentId = :documentId")
+    Species getByDocumentId(String documentId);
 }
 
