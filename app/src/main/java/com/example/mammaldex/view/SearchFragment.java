@@ -2,6 +2,7 @@ package com.example.mammaldex.view;
 
 import android.os.Bundle;
 import android.text.InputFilter;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,13 +14,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.SearchView;
 
 import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.FragmentSearchBinding;
-import com.example.mammaldex.databinding.SearchFilterPopupBinding;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 
@@ -129,6 +128,8 @@ public class SearchFragment extends Fragment {
                 return true;
             }
         });
+        // Listener for the filter button
+        binding.btnFilter.setOnClickListener(this::showFilterPopup);
     }
 
     /**
@@ -162,31 +163,44 @@ public class SearchFragment extends Fragment {
     }
 
     /**
-     * This method shows the filter popup window for the search bar
-     * @param anchor the View (filter button) that owns the filter popup window
+     *
      */
-    private void showFilterPopup(View anchor) {
-        // Initializes filter popup window
-        filterWindow = new PopupWindow(
-                SearchFilterPopupBinding.inflate(LayoutInflater.from(anchor.getContext())).getRoot(),
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                true
-        );
-        filterWindow.showAsDropDown(anchor);
-    } 
+    private void showFilterPopup(View view) {
+        try {
+            if (getChildFragmentManager().findFragmentById(R.id.filterContainer) != null) {
+                return; // already open
+            }
+            getChildFragmentManager()
+                    .beginTransaction()
+                    .setReorderingAllowed(true)
+                    .setCustomAnimations(
+                            R.anim.slide_from_bottom,
+                            0,
+                            0,
+                            R.anim.slide_to_bottom
+                    )
+                    .add(R.id.filterContainer, new SearchFilterFragment())
+                    .addToBackStack(null)
+                    .commit();
+        } catch (Exception e) {
+            Log.d("ERROR", String.valueOf(e));
+            throw new RuntimeException(e);
+        }
+    }
     
     /**
      * Navigates to the Species page depending on selected species.
      * @param speciesId
      */
     protected void goToSpeciesFragment(String speciesId){
-
         try {
-            requireActivity().getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.nav_host_fragment, new SpeciesFragment(speciesId)).commit();
+            requireActivity()
+                    .getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.nav_host_fragment, new SpeciesFragment(speciesId))
+                    .commit();
         } catch (Exception e) {
-            System.out.println("Nope" + e);
+            Log.d("ERROR", String.valueOf(e));
             throw new RuntimeException(e);
         }
 

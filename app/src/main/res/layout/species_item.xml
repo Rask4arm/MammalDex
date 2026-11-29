@@ -24,7 +24,7 @@
         android:layout_gravity="center"
         android:scaleType="centerCrop"
         android:clickable="true"
-        android:stateListAnimator="@animator/squish">
+        android:stateListAnimator="@anim/squish">
 
         <ImageView
             android:id="@+id/mammalImageView"
