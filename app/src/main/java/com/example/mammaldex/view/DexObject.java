@@ -11,14 +11,18 @@ public class DexObject {
     private final String dexTitle;
     private final int levelInDex;
     private boolean isExpanded;
+    private int numberSeen;
+    private int totalNumber;
 
     private Species speciesObject;
 
-    public DexObject(String dexId, String dexTitle, int levelInDex, boolean isExpanded){
+    public DexObject(String dexId, String dexTitle, int levelInDex, boolean isExpanded, int numberSeen, int totalNumber){
         this.dexId = dexId;
         this.dexTitle = dexTitle;
         this.levelInDex = levelInDex;
         this.isExpanded = isExpanded;
+        this.numberSeen = numberSeen;
+        this.totalNumber = totalNumber;
     }
 
     /**
@@ -55,8 +59,11 @@ public class DexObject {
         return speciesObject;
     }
 
+    public int getNumberSeen(){
+        return numberSeen;
+    }
 
-
-
-
+    public int getTotalNumber() {
+        return totalNumber;
+    }
 }

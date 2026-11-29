@@ -6,6 +6,7 @@ import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 
 import com.example.mammaldex.model.Repository;
+import com.example.mammaldex.model.TaxonomicGroupingObject;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
@@ -76,7 +77,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData object with a list of all unique family names as strings
      * with the specified order.
      */
-    public LiveData<List<String>> getDistinctFamilies(String order) {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctFamilies(String order) {
         return repository.getDistinctFamilies(order);
     }
 
@@ -87,7 +88,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData object with a list of all unique family names as strings
      * with the specified family.
      */
-    public LiveData<List<String>> getDistinctGenera(String family) {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctGenera(String family) {
         return repository.getDistinctGenera(family);
     }
 
@@ -96,7 +97,7 @@ public class SpeciesViewModel extends ViewModel {
      * through the application's data repository.
      * @return a LiveData object with a list of orders names as strings.
      */
-    public LiveData<List<String>> getDistinctOrders() {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctOrders() {
         return repository.getDistinctOrders();
     }
 
@@ -185,6 +186,7 @@ public class SpeciesViewModel extends ViewModel {
      * Changes the string in the search mutable data so
      * @param searchText the text that you want to search for
      */
+
     public void setSearchText(String searchText) {
         search.setValue(searchText);
     }

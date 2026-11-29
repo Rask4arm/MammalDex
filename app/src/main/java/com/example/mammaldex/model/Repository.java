@@ -47,15 +47,15 @@ public class Repository {
         return speciesDao.getAllSpeciesByOrder(order);
     }
 
-    public LiveData<List<String>> getDistinctFamilies(String order) {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctFamilies(String order) {
         return speciesDao.getDistinctFamiliesByOrder(order);
     }
 
-    public LiveData<List<String>> getDistinctGenera(String family) {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctGenera(String family) {
         return speciesDao.getDistinctGeneraByFamily(family);
     }
 
-    public LiveData<List<String>> getDistinctOrders() {
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctOrders() {
         return speciesDao.getDistinctOrders();
     }
 
