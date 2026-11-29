@@ -1,7 +1,5 @@
 package com.example.mammaldex.viewModels;
 
-import android.util.Log;
-
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
@@ -119,7 +117,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData object with a list of all unique family names as strings
      * with the specified order.
      */
-    public LiveData<List<String>> getDistinctFamilies(String order) {
+    public LiveData<List<String>> getDistinctFamiliesByOrder(String order) {
         return repository.getDistinctFamilies(order);
     }
 
@@ -130,7 +128,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData object with a list of all unique family names as strings
      * with the specified family.
      */
-    public LiveData<List<String>> getDistinctGenera(String family) {
+    public LiveData<List<String>> getDistinctGeneraByFamily(String family) {
         return repository.getDistinctGenera(family);
     }
 
