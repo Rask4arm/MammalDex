@@ -35,4 +35,10 @@
     <string name="jane_description">Words</string>
     <string name="gerardo_lopez">Gerardo Lopez-Medina</string>
     <string name="gerado_description">Words</string>
+    <string name="btn_apply_filter">Apply</string>
+    <string name="filter_field_genus">Genus:</string>
+    <string name="filter_field_family">Family:</string>
+    <string name="filter_field_order">Order:</string>
+    <string name="filter_header">Filter Species By:</string>
+    <string name="description_exit_btn">Exit Button</string>
 </resources>

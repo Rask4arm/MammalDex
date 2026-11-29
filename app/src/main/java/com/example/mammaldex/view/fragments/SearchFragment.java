@@ -194,7 +194,7 @@ public class SearchFragment extends Fragment {
     
     /**
      * Navigates to the Species page depending on selected species.
-     * @param speciesId
+     * @param speciesId the unique ID associated with the targeted species
      */
     protected void goToSpeciesFragment(String speciesId){
         try {

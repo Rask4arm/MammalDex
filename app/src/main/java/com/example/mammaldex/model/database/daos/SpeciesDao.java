@@ -209,7 +209,7 @@ public interface SpeciesDao {
             "WHERE (species.name LIKE '%' || :pattern || '%' " +
             "OR species.sci_name LIKE '%' || :pattern || '%' " +
             "OR alternate_species_name.name LIKE '%' || :pattern || '%')" +
-            "AND species.taxonomic_order = :family " +
+            "AND species.taxonomic_family = :family " +
             "ORDER BY " +
             "   CASE " +
             "       WHEN species.name LIKE '%' || :pattern || '%' THEN 0 " +
@@ -237,7 +237,7 @@ public interface SpeciesDao {
             "WHERE (species.name LIKE '%' || :pattern || '%' " +
             "OR species.sci_name LIKE '%' || :pattern || '%' " +
             "OR alternate_species_name.name LIKE '%' || :pattern || '%')" +
-            "AND species.taxonomic_order = :genus " +
+            "AND species.taxonomic_genus = :genus " +
             "ORDER BY " +
             "   CASE " +
             "       WHEN species.name LIKE '%' || :pattern || '%' THEN 0 " +
