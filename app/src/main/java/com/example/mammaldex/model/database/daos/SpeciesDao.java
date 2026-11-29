@@ -173,7 +173,7 @@ public interface SpeciesDao {
             "       WHEN species.name LIKE '%' || :pattern || '%' THEN species.name " +
             "       WHEN species.sci_name LIKE '%' || :pattern || '%' THEN species.sci_name " +
             "   END COLLATE NOCASE")
-    LiveData<List<Species>> getSortedSpeciesNamesByFamilyWhere(String pattern, String family);
+    LiveData<List<Species>> getSortedSpeciesByFamilyWhere(String pattern, String family);
 
     /**
      * This method prototype filters all species that include the user's inputted String
@@ -201,7 +201,7 @@ public interface SpeciesDao {
             "       WHEN species.name LIKE '%' || :pattern || '%' THEN species.name " +
             "       WHEN species.sci_name LIKE '%' || :pattern || '%' THEN species.sci_name " +
             "   END COLLATE NOCASE")
-    LiveData<List<Species>> getSortedSpeciesNamesByGenusWhere(String pattern, String genus);
+    LiveData<List<Species>> getSortedSpeciesByGenusWhere(String pattern, String genus);
 
     /**
      * This method prototype filters all species that include the user's inputted String
@@ -229,7 +229,7 @@ public interface SpeciesDao {
             "       WHEN species.name LIKE '%' || :pattern || '%' THEN species.name " +
             "       WHEN species.sci_name LIKE '%' || :pattern || '%' THEN species.sci_name " +
             "   END COLLATE NOCASE")
-    LiveData<List<Species>> getSortedSpeciesNamesByOrderWhere(String pattern, String orderName);
+    LiveData<List<Species>> getSortedSpeciesByOrderWhere(String pattern, String orderName);
 
     /**
      * This method prototype selects the mammal by its scientific (Latin) name.

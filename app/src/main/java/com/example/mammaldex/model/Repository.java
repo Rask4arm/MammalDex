@@ -3,13 +3,11 @@ package com.example.mammaldex.model;
 import android.content.Context;
 
 import androidx.lifecycle.LiveData;
-import androidx.room.Query;
 
 import com.example.mammaldex.model.database.daos.SightingDao;
 import com.example.mammaldex.model.database.daos.SpeciesDao;
 import com.example.mammaldex.model.database.entities.Species;
 import com.example.mammaldex.model.database.local.AppDatabase;
-import com.example.mammaldex.model.database.sync.SyncScheduler;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -76,16 +74,16 @@ public class Repository {
         return speciesDao.getSortedSpeciesNamesWith(pattern);
     }
 
-    public LiveData<List<Species>> getSortedSpeciesNamesByFamilyWhere(String pattern, String family) {
-        return speciesDao.getSortedSpeciesNamesByFamilyWhere(pattern, family);
+    public LiveData<List<Species>> getSortedSpeciesByFamilyWhere(String pattern, String family) {
+        return speciesDao.getSortedSpeciesByFamilyWhere(pattern, family);
     }
 
-    public LiveData<List<Species>> getSortedSpeciesNamesByGenusWhere(String pattern, String genus) {
-        return speciesDao.getSortedSpeciesNamesByGenusWhere(pattern, genus);
+    public LiveData<List<Species>> getSortedSpeciesByGenusWhere(String pattern, String genus) {
+        return speciesDao.getSortedSpeciesByGenusWhere(pattern, genus);
     }
 
-    public LiveData<List<Species>> getSortedSpeciesNamesByOrderWhere(String pattern, String order) {
-        return speciesDao.getSortedSpeciesNamesByOrderWhere(pattern, order);
+    public LiveData<List<Species>> getSortedSpeciesByOrderWhere(String pattern, String order) {
+        return speciesDao.getSortedSpeciesByOrderWhere(pattern, order);
     }
     
     public LiveData<Species> getSpeciesBySciName(String name) {
