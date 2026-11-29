@@ -12,6 +12,8 @@ import com.example.mammaldex.databinding.ActivityLoginBinding;
 import com.example.mammaldex.model.Repository;
 import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
+import com.example.mammaldex.model.database.sync.SyncLogic;
+import com.example.mammaldex.model.database.sync.SyncScheduler;
 import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -29,8 +31,6 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         preferenceManager = new PreferenceManager(getApplicationContext());
         if(preferenceManager.getBoolean(Constants.KEY_IS_SIGNED_IN)){
-            preferenceManager.getString(Constants.KEY_USER_ID);
-            preferenceManager.getString(Constants.KEY_NAME);
             Intent intent = new Intent(getApplicationContext(), MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -66,27 +66,16 @@ public class LoginActivity extends AppCompatActivity {
     private void signIn() {
         loading(true);
 
-        // this is left here until database sync worker is doing its thing
-        FirebaseFirestore database = FirebaseFirestore.getInstance();
-        database.collection(Constants.KEY_COLLECTION_USERS)
-                .whereEqualTo(Constants.KEY_EMAIL, binding.inputEmail.getText().toString())
-                .whereEqualTo(Constants.KEY_PASSWORD, binding.inputPassword.getText().toString())
-                .get()
-                .addOnCompleteListener(task -> {
-                    if(task.isSuccessful() && task.getResult() != null && task.getResult().getDocuments().size()>0){
-                        DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
-                        preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN, true);
-                        preferenceManager.putString(Constants.KEY_USER_ID, documentSnapshot.getId());
-                        preferenceManager.putString(Constants.KEY_NAME, documentSnapshot.getString(Constants.KEY_NAME));
+        SyncLogic logic = new SyncLogic(getApplicationContext());
+        if(logic.fetchUserProfile(binding.inputEmail.getText().toString(), binding.inputPassword.getText().toString())) {
+            Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        } else {
+            loading(false);
+            showToast("Unable to sign in");
+        }
 
-                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                    } else {
-                        loading(false);
-                        showToast("Unable to sign in");
-                    }
-                });
     }
 
     /**
