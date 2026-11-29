@@ -177,11 +177,13 @@ public class SpeciesFragment extends Fragment {
         });
 
         if (speciesData.getSeen() == 0) {
+            binding.seenIcon.setVisibility(View.INVISIBLE);
             binding.quickAddButton.setVisibility(View.VISIBLE);
             binding.quickRemoveButton.setVisibility(View.INVISIBLE);
         }
 
         if (speciesData.getSeen() == 1) {
+            binding.seenIcon.setVisibility(View.VISIBLE);
             binding.quickAddButton.setVisibility(View.INVISIBLE);
             binding.quickRemoveButton.setVisibility(View.VISIBLE);
         }

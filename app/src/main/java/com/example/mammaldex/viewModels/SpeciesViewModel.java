@@ -1,8 +1,10 @@
 package com.example.mammaldex.viewModels;
 
 import android.util.Log;
+import android.util.Pair;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
@@ -19,6 +21,8 @@ public class SpeciesViewModel extends ViewModel {
     private final MutableLiveData<String> filter = new MutableLiveData<>("");
     private final MutableLiveData<String> search = new MutableLiveData<>("");
 
+    private final MediatorLiveData<Pair<String, String>> combinedFilter = new MediatorLiveData<>();
+
     /**
      * This constructor sets the repository and creates an observer
      * that checks for changes in the search. If it finds a search it
@@ -30,9 +34,24 @@ public class SpeciesViewModel extends ViewModel {
     public SpeciesViewModel(Repository repository){
         this.repository = repository;
         //observer that triggers when the search text changes
+        combinedFilter.setValue(new Pair<>("", ""));
+
+        combinedFilter.addSource(filter, search -> {
+            String filterString = filter.getValue();
+            combinedFilter.setValue(new Pair<>(search, filterString));
+        });
+
+        combinedFilter.addSource(search, filter -> {
+            String searchString = search.getValue();
+            combinedFilter.setValue(new Pair<>(filter, searchString));
+        });
+
         this.species = Transformations.switchMap(
-                search,
-                s -> {
+                combinedFilter,
+                combined -> {
+                    String s = combined.first;
+                    String filterLevel = combined.second;
+
                     if (filter.getValue() == null || filter.getValue().trim().isEmpty()) {
                         if (s == null || s.trim().isEmpty()) {
                             return repository.getSortedSpeciesNamesWith("");
