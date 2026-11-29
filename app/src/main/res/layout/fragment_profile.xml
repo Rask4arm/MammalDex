@@ -65,6 +65,7 @@
             android:text="@string/btn_acknowledgements"
             android:textStyle="bold"
             android:textSize="26sp"
+            android:maxLines="1"
             android:stateListAnimator="@anim/squish"/>
 
     </LinearLayout>

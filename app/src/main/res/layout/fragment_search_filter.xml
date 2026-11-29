@@ -60,7 +60,9 @@
             android:gravity="center_vertical"
             android:text="Order:"
             android:fontFamily="@font/title_font"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"/>
 
         <Spinner
             android:id="@+id/orderSpinner"
@@ -83,7 +85,9 @@
             android:gravity="center_vertical"
             android:text="Family: "
             android:fontFamily="@font/title_font"
-            android:textSize="20sp"/>
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"/>
 
         <Spinner
             android:id="@+id/familySpinner"
@@ -107,7 +111,9 @@
             android:gravity="center_vertical"
             android:text="Genus: "
             android:fontFamily="@font/title_font"
-            android:textSize="20sp"/>
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"/>
 
         <Spinner
             android:id="@+id/genusSpinner"

@@ -17,14 +17,13 @@
         <item name="android:textSize">20sp</item>
     </style>
 
-    <style name="input_field_popup">
+    <style name="input_field_popup" parent="Widget.AppCompat.EditText">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">50dp</item>
         <item name="android:fontFamily">@font/input_font</item>
         <item name="android:background">@drawable/background_input_field</item>
         <item name="android:imeOptions">actionNext</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingStart">10dp</item>
         <item name="android:textColor">@color/black</item>
         <item name="android:textColorHint">@color/nav_gray</item>
         <item name="android:textSize">12sp</item>

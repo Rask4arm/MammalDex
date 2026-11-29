@@ -25,6 +25,8 @@
             android:layout_gravity="center_vertical"
             android:text="Order"
             android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
             android:fontFamily="@font/title_font"/>
 
         <TextView

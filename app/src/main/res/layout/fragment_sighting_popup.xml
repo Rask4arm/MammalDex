@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:elevation="8dp"
-    android:padding="10dp"
+    android:padding="20dp"
     android:orientation="vertical"
     android:background="@drawable/background_filter_popup">
 
@@ -41,8 +41,9 @@
         android:layout_height="50dp"
         android:gravity="center"
         android:text="Add Sighting"
-        android:textStyle="bold"
-        android:textSize="20sp" />
+        android:fontFamily="@font/title_font"
+        android:textSize="20sp"
+        />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -56,134 +57,101 @@
             android:layout_width="110dp"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
-            android:layout_marginEnd="20dp"
-            android:text="Date Sighted:"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/inputMonth"
-            android:layout_width="60dp"
-            android:layout_height="25dp"
-            android:hint="Month"
-            android:layout_gravity="center"
-            android:importantForAutofill="no"
-            android:inputType="number"
-            style="@style/input_field_popup"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:text="/"
-            android:textStyle="bold"
-            android:textSize="20sp"
-            android:padding="4dp"
-            />
-
-        <EditText
-            android:id="@+id/inputDay"
-            android:layout_width="60dp"
-            android:layout_height="25dp"
-            android:layout_gravity="center"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:hint="Day"
-            android:importantForAutofill="no"
-            android:inputType="number"
-            style="@style/input_field_popup"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:text="/"
-            android:textStyle="bold"
-            android:textSize="20sp"
-            android:padding="4dp"
-            />
-
-        <EditText
-            android:id="@+id/inputYear"
-            android:layout_width="60dp"
-            android:layout_height="25dp"
-            android:layout_gravity="center"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:hint="Year"
-            android:importantForAutofill="no"
-            android:inputType="number"
-            style="@style/input_field_popup"/>
-
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="horizontal"
-        android:layout_margin="5dp">
-
-
-        <TextView
-            android:layout_width="110dp"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:layout_marginEnd="20dp"
-            android:text="Sight Location: "
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:layout_marginEnd="5dp"
+            android:text="Latitude:"
+            android:textSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            android:fontFamily="@font/title_font"/>
 
         <EditText
             android:id="@+id/inputLatitude"
-            android:layout_width="80dp"
+            android:layout_width="230dp"
             android:layout_height="25dp"
-            android:paddingStart="23dp"
-            android:paddingEnd="20dp"
             android:layout_marginEnd="3dp"
             android:layout_gravity="center"
+            android:gravity="start|center_vertical"
+            android:textAlignment="viewStart"
             android:hint="Latitude"
             android:importantForAutofill="no"
-            android:inputType="number"
+            android:inputType="numberDecimal"
             style="@style/input_field_popup"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:layout_margin="5dp">
+
+
+        <TextView
+            android:layout_width="110dp"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:layout_marginEnd="5dp"
+            android:text="Longitude: "
+            android:fontFamily="@font/title_font"
+            android:textSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"/>
+
+
 
         <EditText
             android:id="@+id/inputLongitude"
-            android:layout_width="80dp"
+            android:layout_width="230dp"
             android:layout_height="25dp"
             android:layout_gravity="center"
             android:layout_marginEnd="3dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
             android:hint="Longitude"
             android:importantForAutofill="no"
-            android:inputType="number"
+            android:inputType="numberDecimal"
             style="@style/input_field_popup"/>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGetLocation"
-            android:layout_width="80dp"
-            android:layout_height="30dp"
-            android:layout_gravity="center_vertical"
-            android:padding="0dp"
-            android:backgroundTint="@color/background_filter_btn"
-            android:text="Get Location"
-            android:textSize="10sp" />
 
 
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnApply"
-        android:layout_width="200dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="20dp"
-        android:text="Add Sighting"
-        android:textSize="20sp"
-        android:backgroundTint="@color/background_filter_btn" />
+        android:orientation="horizontal"
+        android:layout_margin="5dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGetLocation"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center_vertical"
+            android:layout_margin="20dp"
+            android:backgroundTint="@color/background_filter_btn"
+            android:text="Get Location"
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddSighting"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="20dp"
+            android:text="Add Sighting"
+            android:textSize="20sp"
+            android:backgroundTint="@color/background_filter_btn"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"/>
+
+
+
+    </LinearLayout>
+
+
+
 
 
 
