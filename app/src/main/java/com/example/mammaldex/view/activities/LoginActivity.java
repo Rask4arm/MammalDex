@@ -67,14 +67,20 @@ public class LoginActivity extends AppCompatActivity {
         loading(true);
 
         SyncLogic logic = new SyncLogic(getApplicationContext());
-        if(logic.fetchUserProfile(binding.inputEmail.getText().toString(), binding.inputPassword.getText().toString())) {
-            Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-        } else {
-            loading(false);
-            showToast("Unable to sign in");
-        }
+
+        logic.fetchUserProfile(binding.inputEmail.getText().toString(), binding.inputPassword.getText().toString(), new SyncLogic.SyncCallback() {
+            @Override
+            public void onComplete(boolean success) {
+                if(success){
+                    Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                } else {
+                    loading(false);
+                    showToast("Unable to sign in");
+                }
+            }
+        });
 
     }
 

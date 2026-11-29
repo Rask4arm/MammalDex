@@ -332,7 +332,12 @@ public interface SpeciesDao {
     @Query("UPDATE species SET seen = :seenInt WHERE sci_name = :name")
     void updateSeen(String name, int seenInt);
 
-    @Query("UPDATE species ")
-    void update(Species species);
+    @Query("UPDATE species" +
+            " SET documentId = :documentId," +
+            " seen = :seen," +
+            " sync_status = :syncStatus," +
+            " updated_at = :updatedAt"+
+            " WHERE id = :id")
+    void update(Long id, String documentId, Long seen, String syncStatus, String updatedAt);
 }
 

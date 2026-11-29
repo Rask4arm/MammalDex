@@ -58,6 +58,21 @@ public class SyncLogic {
     // Add an Executor at the class level
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
+    public boolean syncData(){
+        AtomicBoolean isSuccessful = new AtomicBoolean(false);
+
+        syncSpecies(new SyncCallback() {
+            @Override
+            public void onComplete(boolean success) {
+                if(success){
+                    isSuccessful.set(true);
+                }
+            }
+        });
+
+        return isSuccessful.get();
+    }
+
     public void syncSpecies(SyncCallback callback) {
         database = FirebaseFirestore.getInstance();
         SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
@@ -107,7 +122,11 @@ public class SyncLogic {
                     executor.execute(() -> {
                         local.setSyncStatus("Synced");
                         local.setUpdatedAt(currentDate);
-                        speciesDao.update(local); // <-- Crucial: actually save to Room!
+                        speciesDao.update(local.getId(),
+                                    local.getDocumentId(),
+                                    local.getSeen(),
+                                    local.getSyncStatus(),
+                                    local.getUpdatedAt()); // <-- Crucial: actually save to Room!
 
                         if (remaining.decrementAndGet() == 0) {
                             callback.onComplete(allSucceeded.get());
@@ -196,9 +215,8 @@ public class SyncLogic {
     /**
      * Function that fetches all cloud data to save into the local dao
      */
-    public boolean fetchAllSpecies(){
+    public void fetchAllSpecies(SyncCallback callback){
         database = FirebaseFirestore.getInstance();
-        AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .document(preferenceManager.getString(Constants.KEY_USER_ID))
@@ -219,21 +237,20 @@ public class SyncLogic {
                             }
 
                         }
+                        callback.onComplete(true);
                     } else {
-                        isSuccessful.set(false);
                         Log.d("Firebase", "fetchAllSpecies method returned failure");
+                        callback.onComplete(false);
                     }
                 });
         Log.d("Firebase", "fetchAllSpecies completed");
-        return isSuccessful.get();
     }
 
     /**
      * Function that fetches all sightings cloud data to save into the local dao
      */
-    public boolean fetchAllSightings(){
+    public void fetchAllSightings(SyncCallback callback){
         database = FirebaseFirestore.getInstance();
-        AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .document(preferenceManager.getString(Constants.KEY_USER_ID))
@@ -255,12 +272,12 @@ public class SyncLogic {
                             // sighting created
                             // Viggo put in dao?
                         }
+                        callback.onComplete(true);
                     } else {
-                        isSuccessful.set(false);
+                        callback.onComplete(false);
                     }
                 });
         Log.d("Firebase", "fetchAllSightings completed");
-        return isSuccessful.get();
     }
 
     /**
@@ -268,9 +285,8 @@ public class SyncLogic {
      * @param email given email from the UI
      * @param pass given password from the UI
      */
-    public boolean fetchUserProfile(String email, String pass){
+    public void fetchUserProfile(String email, String pass, SyncCallback callback){
         database = FirebaseFirestore.getInstance();
-        AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .whereEqualTo(Constants.KEY_EMAIL, email)
@@ -283,22 +299,37 @@ public class SyncLogic {
                         preferenceManager.putString(Constants.KEY_USER_ID, documentSnapshot.getId());
                         preferenceManager.putString(Constants.KEY_NAME, documentSnapshot.getString(Constants.KEY_NAME));
 
-                        if(!fetchAllSightings()){
-                            isSuccessful.set(false);
-                            Log.d("Firebase", "fetchAllSightings failed to complete successfully");
-                        }
-                        if(!fetchAllSpecies()){
-                            isSuccessful.set(false);
-                            Log.d("Firebase", "fetchAllSpecies failed to complete successfully");
-                        }
+                        fetchAllSightings(new SyncCallback() {
+                            @Override
+                            public void onComplete(boolean success) {
+                                if (!success){
+                                    Log.d("Firebase", "fetchAllSightings failed to complete successfully");
+                                    callback.onComplete(false);
+                                    preferenceManager.clear();
+                                    return;
+                                }
+                            }
+                        });
+
+                        fetchAllSpecies(new SyncCallback() {
+                            @Override
+                            public void onComplete(boolean success) {
+                                if(!success){
+                                    Log.d("Firebase", "fetchAllSpecies failed to complete successfully");
+                                    callback.onComplete(false);
+                                    preferenceManager.clear();
+                                    return;
+                                }
+                            }
+                        });
+
+                        callback.onComplete(true);
 
                     } else {
-                        isSuccessful.set(false);
                         Log.d("Firebase", "fetchUserProfile failed to return successfully");
+                        callback.onComplete(false);
                     }
                 });
-        Log.d("Firebase", "fetchUserProfile completed");
-        return isSuccessful.get();
     }
 
     // comment for commit to say file change
