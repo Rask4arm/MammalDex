@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData;
 
 import com.example.mammaldex.model.database.daos.SightingDao;
 import com.example.mammaldex.model.database.daos.SpeciesDao;
+import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
 import com.example.mammaldex.model.database.local.AppDatabase;
 
@@ -112,6 +113,14 @@ public class Repository {
 
     public void setSeenFalse(String name) {
         executorService.execute(() -> speciesDao.updateSeen(name, 0));
+    }
+
+    public void insertSighting(List<Sighting> newSighting){
+        executorService.execute(() -> sightingDao.insertAll(newSighting));
+    }
+
+    public LiveData<List<Sighting>> getSightingsBySpecies(Long speciesId){
+        return  sightingDao.getSightingBySpecies(speciesId);
     }
 
 }

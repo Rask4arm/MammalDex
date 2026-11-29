@@ -21,19 +21,19 @@
             android:paddingEnd="24dp"
             android:paddingBottom="100dp">
 
-            <FrameLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="200dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-                <com.google.android.material.card.MaterialCardView
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="200dp"
                     android:layout_gravity="center"
                     app:strokeColor="#000000"
                     app:strokeWidth="4dp">
 
-                    <ImageView
-                        android:id="@+id/mammalImageView"
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:contentDescription="Image of Mammal"
@@ -60,6 +60,7 @@
                     tools:ignore="UseCompoundDrawables">
 
                     <ImageView
+                        android:id="@+id/backBtn"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_gravity="top|start"
@@ -103,7 +104,7 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/knownAsText"
+                    android:id="@+id/mammalName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/title_font"
@@ -111,7 +112,7 @@
                     android:textSize="16sp" />
 
                 <TextView
-                    android:id="@+id/mammalOtherNames"
+                    android:id="@+id/mammalSciName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="(Name, Name, Name)"
@@ -144,18 +145,18 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    android:id="@+id/otherNameLayout"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginBottom="5dp"
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center_vertical"
-                        android:text="Sightings:"
-                        android:textSize="20sp"
+                        android:id="@+id/knownAsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Also Known As:"
+                        android:textSize="16sp"
                         android:fontFamily="@font/title_font" />
 
                     <Button
@@ -170,8 +171,16 @@
                         android:textSize="8sp" />
                 </LinearLayout>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/sightedList"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Wikipedia:"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/title_font"
+                    android:layout_marginTop="10dp"
+                    />
+                <TextView
+                    android:id="@+id/mammalWikiLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false" />
