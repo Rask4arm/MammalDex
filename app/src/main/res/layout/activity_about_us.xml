@@ -8,7 +8,7 @@
     android:background="@color/background"
     xmlns:tools="http://schemas.android.com/tools"
     android:animateLayoutChanges="true"
-    tools:context=".view.AboutUsActivity">
+    tools:context=".view.activities.AboutUsActivity">
 
     <ImageView
         android:layout_width="match_parent"
@@ -28,7 +28,7 @@
             android:id="@+id/backBtn"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:stateListAnimator="@animator/squish"
+            android:stateListAnimator="@anim/squish"
             android:src="@drawable/ic_back"/>
 
         <TextView

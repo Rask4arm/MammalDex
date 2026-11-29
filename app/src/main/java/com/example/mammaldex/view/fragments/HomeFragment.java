@@ -1,4 +1,4 @@
-package com.example.mammaldex.view;
+package com.example.mammaldex.view.fragments;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -20,6 +20,8 @@ import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.FragmentHomeBinding;
 import com.example.mammaldex.databinding.FragmentSearchBinding;
+import com.example.mammaldex.view.DexViewAdapter;
+import com.example.mammaldex.view.DexObject;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 

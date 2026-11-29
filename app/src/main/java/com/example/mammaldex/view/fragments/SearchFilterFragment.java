@@ -1,6 +1,7 @@
-package com.example.mammaldex.view;
+package com.example.mammaldex.view.fragments;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -9,13 +10,20 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mammaldex.MammalDexApp;
+import com.example.mammaldex.R;
+import com.example.mammaldex.databinding.FragmentSearchBinding;
+import com.example.mammaldex.databinding.FragmentSearchFilterBinding;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 
 public class SearchFilterFragment extends Fragment {
 
-//    private FragmentSearchFilterBinding binding;
+    private FragmentSearchFilterBinding binding;
     private SpeciesViewModel viewModel;
+
+    public SearchFilterFragment() {
+        super(R.layout.fragment_search_filter); // your filter XML's filename
+    }
 
     /**
      * This method handles all operations needed for the fragment to function,
@@ -28,16 +36,23 @@ public class SearchFilterFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = FragmentSearchFilterBinding.bind(view);
         setFields();
         setListeners();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 
     /**
      * This method sets any needed UI listeners during class instantiation.
      */
     private void setListeners() {
-//        binding.btnApply.setOnClickListener(this::filterResults);
-//        binding.btnCloseFilter.setOnClickListener(v -> finish());
+        binding.btnApply.setOnClickListener(this::filterResults);
+        binding.btnCloseFilter.setOnClickListener(this::closePopup);
     }
 
     /**
@@ -48,27 +63,37 @@ public class SearchFilterFragment extends Fragment {
         viewModel = new ViewModelProvider(this, new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
     }
 
+    /**
+     * This method closes the filter popup and returns the user to the search page.
+     * @param view the View object that called the method.
+     */
+    private void closePopup(View view) {
+        Log.d("INFO", "Close button was pressed!");
+        getParentFragmentManager().popBackStack();
+    }
 
+    /**
+     * 
+     */
     private void disableDropdown() {
 
     }
-    
 
-    private void filterResults() {
-//        // Sets the selected filter options
-//        String orderText = binding.orderText.getText().toString();
-//        String familyText = binding.familyText.getText().toString();
-//        String genusText = binding.genusText.getText().toString();
-//        // Filters search results by lowest filter category
-//        if (!orderText.isEmpty()) {
-//
-//        } else if (!familyText.isEmpty()) {
-//
-//        } else if (!genusText.isEmpty()) {
-//
-//        } else {   // Filters are empty; revert results to what the search text contains
-//
-//        }
+    private void filterResults(View view) {
+        // Sets the selected filter options
+        String orderText = binding.orderText.getText().toString();
+        String familyText = binding.familyText.getText().toString();
+        String genusText = binding.genusText.getText().toString();
+        // Filters search results by lowest filter category
+        if (!orderText.isEmpty()) {
+
+        } else if (!familyText.isEmpty()) {
+
+        } else if (!genusText.isEmpty()) {
+
+        } else {   // Filters are empty; revert results to what the search text contains
+
+        }
     }
 
 }

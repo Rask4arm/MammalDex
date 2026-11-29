@@ -6,7 +6,7 @@
     android:gravity="top|center"
     xmlns:tools="http://schemas.android.com/tools"
     android:animateLayoutChanges="true"
-    tools:context=".view.AcknowledgementsActivity">
+    tools:context=".view.activities.AcknowledgementsActivity">
 
     <!-- About Us Header and Back Button -->
     <LinearLayout
@@ -20,7 +20,7 @@
             android:id="@+id/backBtn"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:stateListAnimator="@animator/squish"
+            android:stateListAnimator="@anim/squish"
             android:src="@drawable/ic_back"/>
 
         <TextView

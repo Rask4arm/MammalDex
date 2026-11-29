@@ -104,7 +104,7 @@ public class SearchViewAdapter extends RecyclerView.Adapter<SearchViewAdapter.Sp
             //sets outline to green and wider
             holder.mammalCard.setStrokeColor(Color.parseColor("#008000"));
             int currentStrokeWidth = holder.mammalCard.getStrokeWidth();
-            holder.mammalCard.setStrokeWidth(32);
+            holder.mammalCard.setStrokeWidth(24);
 
             //replaces plus-button with minus-button
             holder.imageViewSightAdd.setVisibility(View.INVISIBLE);
