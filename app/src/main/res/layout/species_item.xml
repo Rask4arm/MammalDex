@@ -91,7 +91,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_gravity="bottom|center_vertical"
-            android:background="@drawable/bg_bottom_gradiant">
+            android:background="@drawable/bg_bottom_gradiant"
+            android:layout_margin="3dp">
 
             <TextView
                 android:id="@+id/mammalName"
@@ -101,9 +102,9 @@
                 android:layout_marginTop="20dp"
                 android:text="Mammal Name"
                 android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                style="@style/shadowText"/>
+                android:textSize="12sp"
+                style="@style/shadowText"
+                android:fontFamily="@font/title_font"/>
 
             <TextView
                 android:id="@+id/mammalSciName"

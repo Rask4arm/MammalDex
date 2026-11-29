@@ -8,6 +8,9 @@
     <color name="primary_green">#355A31</color>
     <color name="primary_brown">#613E23</color>
 
+    <!-- Species Item seen -->
+    <color name="highlight_green">#5FA455</color>
+
     <!-- Input Fields -->
     <color name="background_input_field">#F1FBF2</color>
     <color name="stroke_input_field">#5A7D56</color>
