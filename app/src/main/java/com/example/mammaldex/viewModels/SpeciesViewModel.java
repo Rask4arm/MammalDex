@@ -1,5 +1,7 @@
 package com.example.mammaldex.viewModels;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
@@ -30,10 +32,19 @@ public class SpeciesViewModel extends ViewModel {
         this.species = Transformations.switchMap(
                 search,
                 s -> {
-                    if (s == null || s.trim().isEmpty()) {
-                        return repository.getSortedSpeciesNamesWith("");
-                    } else {
-                        return repository.getSortedSpeciesNamesWith(s);
+                    if (filter.getValue() == null || filter.getValue().trim().isEmpty()) {
+                        if (s == null || s.trim().isEmpty()) {
+                            return repository.getSortedSpeciesNamesWith("");
+                        } else {
+                            return repository.getSortedSpeciesNamesWith(s);
+                        }
+                    }
+                    else {
+                        if (s == null || s.trim().isEmpty()) {
+                            return repository.getSortedSpeciesByOrderWhere("", filter.getValue());
+                        } else {
+                            return repository.getSortedSpeciesByOrderWhere(s, filter.getValue());
+                        }
                     }
                 }
         );
@@ -140,7 +151,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData container with the results of the search
      */
     public LiveData<List<Species>> getSortedSpeciesNamesByFamilyWhere(String pattern, String family) {
-        return repository.getSortedSpeciesNamesByGenusWhere(pattern, family);
+        return repository.getSortedSpeciesByGenusWhere(pattern, family);
     }
 
     /**
@@ -154,7 +165,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData container with the results of the search
      */
     public LiveData<List<Species>> getSortedSpeciesNamesByGenusWhere(String pattern, String genus) {
-        return repository.getSortedSpeciesNamesByGenusWhere(pattern, genus);
+        return repository.getSortedSpeciesByGenusWhere(pattern, genus);
     }
 
     /**
@@ -168,7 +179,7 @@ public class SpeciesViewModel extends ViewModel {
      * @return a LiveData container with the results of the search
      */
     public LiveData<List<Species>> getSortedSpeciesNamesByOrderWhere(String pattern, String order) {
-        return repository.getSortedSpeciesNamesByGenusWhere(pattern, order);
+        return repository.getSortedSpeciesByGenusWhere(pattern, order);
     }
 
     /**
@@ -187,6 +198,11 @@ public class SpeciesViewModel extends ViewModel {
      */
     public void setSearchText(String searchText) {
         search.setValue(searchText);
+    }
+
+    public void setFilter(String filterText) {
+        filter.setValue(filterText);
+        setSearchText(search.getValue());
     }
 
     public void setSpeciesAsSeen(String sci_name) {

@@ -62,12 +62,11 @@
             android:textStyle="bold"
             android:textSize="20sp" />
 
-        <AutoCompleteTextView
-            android:id="@+id/orderText"
+        <Spinner
+            android:id="@+id/orderSpinner"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:hint="Order"/>
+            android:layout_weight="1" />
 
     </LinearLayout>
 
@@ -86,12 +85,12 @@
             android:textStyle="bold"
             android:textSize="20sp"/>
 
-        <AutoCompleteTextView
-            android:id="@+id/familyText"
+        <Spinner
+            android:id="@+id/familySpinner"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:hint="Family"/>
+            android:enabled="false"/>
 
     </LinearLayout>
 
@@ -110,12 +109,12 @@
             android:textStyle="bold"
             android:textSize="20sp"/>
 
-        <AutoCompleteTextView
-            android:id="@+id/genusText"
+        <Spinner
+            android:id="@+id/genusSpinner"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:hint="Genus"/>
+            android:enabled="false"/>
 
     </LinearLayout>
 

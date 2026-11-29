@@ -165,7 +165,9 @@ public class SearchFragment extends Fragment {
     }
 
     /**
-     *
+     * This method displays the search filter popup window on the screen
+     * using a slide animation.
+     * @param view the View object that called the method
      */
     private void showFilterPopup(View view) {
         try {
