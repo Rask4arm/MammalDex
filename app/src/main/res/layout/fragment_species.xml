@@ -145,17 +145,35 @@
         android:gravity="center"
         android:layout_gravity="bottom|end">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/quickAddButton"
+        <FrameLayout
             android:layout_width="70dp"
             android:layout_height="70dp"
-            android:layout_margin="5dp"
-            android:src="@drawable/icon_plus"
-            android:scaleType= "centerInside"
-            app:contentPadding="20dp"
-            android:tint="@color/white"
-            android:background="@color/black"
-            app:shapeAppearanceOverlay="@style/CircularImageView"/>
+            android:layout_margin="5dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/quickAddButton"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:src="@drawable/icon_plus"
+                android:scaleType= "centerInside"
+                app:contentPadding="20dp"
+                android:tint="@color/white"
+                android:background="@color/black"
+                app:shapeAppearanceOverlay="@style/CircularImageView"/>
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/quickRemoveButton"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:src="@drawable/icon_minus"
+                android:scaleType= "centerInside"
+                app:contentPadding="20dp"
+                android:tint="@color/white"
+                android:background="@color/black"
+                app:shapeAppearanceOverlay="@style/CircularImageView"/>
+        </FrameLayout>
 
         <Button
             android:id="@+id/addSightingButton"
@@ -166,11 +184,6 @@
             android:textSize="20sp"/>
 
     </LinearLayout>
-
-
-
-
-
 
 
 </LinearLayout>
