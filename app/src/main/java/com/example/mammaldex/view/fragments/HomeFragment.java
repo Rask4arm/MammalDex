@@ -4,22 +4,17 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.FragmentHomeBinding;
-import com.example.mammaldex.databinding.FragmentSearchBinding;
 import com.example.mammaldex.view.DexViewAdapter;
 import com.example.mammaldex.view.DexObject;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
@@ -92,7 +87,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void setViewModelConfigs(View view) {
-        viewModel.getDistinctOrders().observe(getViewLifecycleOwner(), results -> {
+        viewModel.getDistinctOrdersInfo().observe(getViewLifecycleOwner(), results -> {
                 dexAdapter.setOrderDex(results, view);
             }
         );
@@ -108,7 +103,7 @@ public class HomeFragment extends Fragment {
         switch(dexObject.getLevel()){
             case 1:
                 //Expand the family rank from Order
-                viewModel.getDistinctFamilies(dexObject.getDexId()).observe(getViewLifecycleOwner(), results-> {
+                viewModel.getDistinctFamiliesInfo(dexObject.getDexId()).observe(getViewLifecycleOwner(), results-> {
 
                     if (!(dexObject.isExpanded())) {
                         dexAdapter.deExpandDex(dexObject);
@@ -120,7 +115,7 @@ public class HomeFragment extends Fragment {
                 break;
             case 2:
                 //Expand the Genus rank from Family
-                viewModel.getDistinctGenera(dexObject.getDexId()).observe(getViewLifecycleOwner(), results-> {
+                viewModel.getDistinctGeneraInfo(dexObject.getDexId()).observe(getViewLifecycleOwner(), results-> {
 
                     if (!(dexObject.isExpanded())) {
                         dexAdapter.deExpandDex(dexObject);

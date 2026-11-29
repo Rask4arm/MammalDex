@@ -8,6 +8,7 @@ import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 
 import com.example.mammaldex.model.Repository;
+import com.example.mammaldex.model.TaxonomicGroupingObject;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
@@ -78,6 +79,37 @@ public class SpeciesViewModel extends ViewModel {
      */
     public LiveData<List<Species>> getAllSpeciesByOrder(String order) {
         return repository.getAllSpeciesByOrder(order);
+    }
+
+    /**
+     * This method gets all the unique family names in the local database from the
+     * species table with the given order.
+     * @param order the target order for families to belong to.
+     * @return a LiveData object with a list of all unique family names as strings
+     * with the specified order.
+     */
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctFamiliesInfo(String order) {
+        return repository.getDistinctFamiliesInfo(order);
+    }
+
+    /**
+     * This method gets all the unique genera names in the local database from the
+     * species table with the given family.
+     * @param family the target order for families to belong to.
+     * @return a LiveData object with a list of all unique family names as strings
+     * with the specified family.
+     */
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctGeneraInfo(String family) {
+        return repository.getDistinctGeneraInfo(family);
+    }
+
+    /**
+     * This method gets all unique orders for the species from the local database
+     * through the application's data repository.
+     * @return a LiveData object with a list of orders names as strings.
+     */
+    public LiveData<List<TaxonomicGroupingObject>> getDistinctOrdersInfo() {
+        return repository.getDistinctOrdersInfo();
     }
 
     /**
@@ -196,6 +228,7 @@ public class SpeciesViewModel extends ViewModel {
      * Changes the string in the search mutable data so
      * @param searchText the text that you want to search for
      */
+
     public void setSearchText(String searchText) {
         search.setValue(searchText);
     }

@@ -20,6 +20,7 @@ import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.FragmentHomeBinding;
 import com.example.mammaldex.databinding.FragmentSpeciesBinding;
 import com.example.mammaldex.model.database.entities.Species;
+import com.example.mammaldex.view.SearchViewAdapter;
 import com.example.mammaldex.view.SightedViewAdapter;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
@@ -30,7 +31,7 @@ public class SpeciesFragment extends Fragment {
     SpeciesViewModel viewModel;
 
     //The ID of the Species that is selected, also known as the Species Sci Name.
-    private String speciesID;
+    private String speciesId;
 
     //Set the binding to the fragment XML elements.
     private FragmentSpeciesBinding binding;
@@ -93,7 +94,7 @@ public class SpeciesFragment extends Fragment {
         //Set the view model to connect to the database
         MammalDexApp app = (MammalDexApp) requireActivity().getApplication();
         viewModel = new ViewModelProvider(this, new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
-        setSpeciesInfo(speciesID);
+        setSpeciesInfo(speciesId);
 
     }
 
@@ -161,6 +162,30 @@ public class SpeciesFragment extends Fragment {
             }
         });
 
+        binding.quickAddButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                viewModel.setSpeciesAsSeen(speciesId);
+            }
+        });
+
+        binding.quickRemoveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                viewModel.setSpeciesAsNotSeen(speciesId);
+            }
+        });
+
+        if (speciesData.getSeen() == 0) {
+            binding.quickAddButton.setVisibility(View.VISIBLE);
+            binding.quickRemoveButton.setVisibility(View.INVISIBLE);
+        }
+
+        if (speciesData.getSeen() == 1) {
+            binding.quickAddButton.setVisibility(View.INVISIBLE);
+            binding.quickRemoveButton.setVisibility(View.VISIBLE);
+        }
+
         //Set the species wiki link
         binding.mammalWikiLink.setText(speciesData.getWikiLink());
         binding.mammalWikiLink.setOnClickListener(new View.OnClickListener() {
@@ -192,10 +217,6 @@ public class SpeciesFragment extends Fragment {
             showAddSightingDialog(speciesData);
         });
 
-        // Make the quick-add icon open the same popup.
-        binding.quickAddButton.setOnClickListener(v -> {
-            showAddSightingDialog(speciesData);
-        });
     }
     /**
      * Displays a popup that allows the user to record a sighting
@@ -214,7 +235,7 @@ public class SpeciesFragment extends Fragment {
      * @param species
      */
     private void setSpeciesID(String species){
-        speciesID = species;
+        speciesId = species;
     }
 
 

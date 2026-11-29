@@ -6,6 +6,7 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
+import com.example.mammaldex.model.TaxonomicGroupingObject;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
@@ -54,6 +55,52 @@ public interface SpeciesDao {
      */
     @Query("SELECT * FROM species WHERE taxonomic_order = :order")
     LiveData<List<Species>> getAllSpeciesByOrder(String order);
+
+    /**
+     * This method gets all the unique family names in the local database from the
+     * species table with the given order.
+     * @param order the target order for families to belong to.
+     * @return a LiveData object with a list of all unique family names as strings
+     * with the specified order.
+     */
+    @Query("SELECT taxonomic_family AS name, " +
+            "SUM(seen) AS numberSeen, " +
+            "COUNT(*) AS totalNumber " +
+            "FROM species " +
+            "WHERE taxonomic_order = :order " +
+            "GROUP BY taxonomic_family " +
+            "ORDER BY taxonomic_family ASC")
+    LiveData<List<TaxonomicGroupingObject>> getDistinctFamiliesByOrderInfo(String order);
+
+    /**
+     * This method gets all the unique genera names in the local database from the
+     * species table with the given family.
+     * @param family the target order for families to belong to.
+     * @return a LiveData object with a list of all unique family names as strings
+     * with the specified family.
+     */
+    @Query("SELECT taxonomic_genus AS name, " +
+            "SUM(seen) AS numberSeen, " +
+            "COUNT(*) AS totalNumber " +
+            "FROM species " +
+            "WHERE taxonomic_family = :family " +
+            "GROUP BY taxonomic_genus " +
+            "ORDER BY taxonomic_genus ASC")
+    LiveData<List<TaxonomicGroupingObject>> getDistinctGeneraByFamilyInfo(String family);
+
+    /**
+     * This method gets all the unique order names in the local database from the
+     * species table.
+     * @return a LiveData object with a list of all unique order names as strings.
+     */
+    @Query("SELECT taxonomic_order AS name, " +
+            "SUM(seen) AS numberSeen, " +
+            "COUNT(*) AS totalNumber " +
+            "FROM species " +
+            "GROUP BY taxonomic_order " +
+            "ORDER BY taxonomic_order ASC")
+    LiveData<List<TaxonomicGroupingObject>> getDistinctOrdersInfo();
+
 
     /**
      * This method gets all the unique family names in the local database from the

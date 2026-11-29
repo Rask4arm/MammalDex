@@ -17,6 +17,7 @@ import com.bumptech.glide.Glide;
 import com.example.mammaldex.R;
 import com.example.mammaldex.databinding.DexItemBinding;
 import com.example.mammaldex.databinding.DexSpeciesItemBinding;
+import com.example.mammaldex.model.TaxonomicGroupingObject;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.ArrayList;
@@ -125,14 +126,23 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         //A dp to be added to the buffer
         float bufferDp = 0;
 
+
+
         //Place the title of taxonomic rank to the object
         holder.binding.dexTitle.setText(currentItem.getDexTitle());
 
         //Set the buffer view dp depending on level in dex
-        if(currentItem.getLevel() == 2) {
+        if (currentItem.getLevel() == 1) {
+            holder.binding.textSeenNum.setText(String.valueOf(currentItem.getNumberSeen()));
+            holder.binding.textTotalNum.setText(String.valueOf(currentItem.getTotalNumber()));
+        } else if (currentItem.getLevel() == 2) {
             bufferDp = 20f;
+            holder.binding.textSeenNum.setText(String.valueOf(currentItem.getNumberSeen()));
+            holder.binding.textTotalNum.setText(String.valueOf(currentItem.getTotalNumber()));
         } else if (currentItem.getLevel() == 3) {
             bufferDp = 40f;
+            holder.binding.textSeenNum.setText(String.valueOf(currentItem.getNumberSeen()));
+            holder.binding.textTotalNum.setText(String.valueOf(currentItem.getTotalNumber()));
         }
         else{
             bufferDp = 0;
@@ -225,10 +235,10 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
      * @param orderList the list of orders
      * @param view the view of the application
      */
-    public void setOrderDex(List<String> orderList, View view){
+    public void setOrderDex(List<TaxonomicGroupingObject> orderList, View view){
 
-        for(String dexItem : orderList){
-            DexObject newDexObject = new DexObject(dexItem, dexItem, 1, false);
+        for(TaxonomicGroupingObject dexItem : orderList){
+            DexObject newDexObject = new DexObject(dexItem.getName(), dexItem.getName(), 1, false, dexItem.getNumberSeen(), dexItem.getTotalNumber());
             dexObjects.add(newDexObject);
         }
         notifyDataSetChanged();
@@ -239,7 +249,7 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
      * @param parentDex the current level that is being expanded
      * @param newList a list of the next level of current dex object
      */
-    public void expandDex(DexObject parentDex, List<String> newList){
+    public void expandDex(DexObject parentDex, List<TaxonomicGroupingObject> newList){
 
         //Create a list of the next level
         List<DexObject> nextLevel = new ArrayList<>();
@@ -249,8 +259,8 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         int parentLevel = parentDex.getLevel();
 
         //Load new objects onto new list
-        for(String newDexItem : newList){
-            DexObject newDexObject = new DexObject(newDexItem, newDexItem, (parentLevel+1), false);
+        for(TaxonomicGroupingObject newDexItem : newList){
+            DexObject newDexObject = new DexObject(newDexItem.getName(), newDexItem.getName(), (parentLevel+1), false, newDexItem.getNumberSeen(), newDexItem.getTotalNumber());
             nextLevel.add(newDexObject);
         }
 
@@ -277,7 +287,7 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         //Load new objects onto new list
         for(Species speciesInfo : newList){
-            DexObject newDexObject = new DexObject(speciesInfo.getSciName(), speciesInfo.getName(), 4, false);
+            DexObject newDexObject = new DexObject(speciesInfo.getSciName(), speciesInfo.getName(), 4, false, 0,0);
             newDexObject.setSpecies(speciesInfo);
             nextLevel.add(newDexObject);
         }
@@ -306,7 +316,8 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         //Until we reach the another dex object of the same level or lower, add to remove count
         while(isChild){
-            if(dexObjects.get(currentPosition).getLevel() > parentDex.getLevel()){
+            if(currentPosition != dexObjects.size() && dexObjects.get(currentPosition).getLevel() > parentDex.getLevel()){
+
                 removeItemAmt++;
                 currentPosition++;
             }
