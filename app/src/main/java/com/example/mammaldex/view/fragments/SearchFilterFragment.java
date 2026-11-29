@@ -1,7 +1,6 @@
 package com.example.mammaldex.view.fragments;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -9,19 +8,15 @@ import android.widget.ArrayAdapter;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
-import com.example.mammaldex.databinding.FragmentSearchBinding;
 import com.example.mammaldex.databinding.FragmentSearchFilterBinding;
 import com.example.mammaldex.viewModels.SpeciesViewModel;
 import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 
 public class SearchFilterFragment extends Fragment {
 
@@ -50,6 +45,9 @@ public class SearchFilterFragment extends Fragment {
         setFields();
         setListeners();
         populateOrderSpinner();
+        // Disables spinners until previous filter option is selected
+        binding.familySpinner.setEnabled(false);
+        binding.genusSpinner.setEnabled(false);
     }
 
     @Override
@@ -70,7 +68,8 @@ public class SearchFilterFragment extends Fragment {
     }
 
     /**
-     *
+     * This method sets the selection listeners for the family spinner during the
+     * fragment's instantiation.
      */
     private void setFamilySpinnerListener() {
         binding.familySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -78,16 +77,20 @@ public class SearchFilterFragment extends Fragment {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 familySelected = parent.getItemAtPosition(position).toString();
                 populateGenusSpinner(familySelected);
+                if (position != 0) {
+                    binding.genusSpinner.setEnabled(true);
+                } else {
+                    binding.genusSpinner.setEnabled(false);
+                }
             }
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
+            public void onNothingSelected(AdapterView<?> adapterView) {}
         });
     }
 
     /**
-     *
+     * This method sets the selection listeners for the genus spinner during the
+     * fragment's instantiation.
      */
     private void setGenusSpinnerListener() {
         binding.genusSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -96,14 +99,13 @@ public class SearchFilterFragment extends Fragment {
                 genusSelected = parent.getItemAtPosition(position).toString();
             }
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
+            public void onNothingSelected(AdapterView<?> adapterView) {}
         });
     }
 
     /**
-     *
+     * This method sets the selection listeners for the order spinner during the
+     * fragment's instantiation.
      */
     private void setOrderSpinnerListener() {
         binding.orderSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -111,11 +113,14 @@ public class SearchFilterFragment extends Fragment {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 orderSelected = parent.getItemAtPosition(position).toString();
                 populateFamilySpinner(orderSelected);
+                if (position != 0) {
+                    binding.familySpinner.setEnabled(true);
+                } else {
+                    binding.familySpinner.setEnabled(false);
+                }
             }
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
+            public void onNothingSelected(AdapterView<?> adapterView) {}
         });
     }
 
@@ -164,16 +169,18 @@ public class SearchFilterFragment extends Fragment {
     }
 
     /**
-     *
-     * @param orderSelected
+     * This method populates the genus dropdown with all the genera that belong
+     * to the selected order. The options are displayed in alphabetical order.
+     * @param orderSelected the previously selected order
      */
     private void populateFamilySpinner(String orderSelected) {
-        viewModel.getDistinctFamilies(orderSelected).observe(getViewLifecycleOwner(), families -> {
+        viewModel.getDistinctFamiliesByOrder(orderSelected).observe(getViewLifecycleOwner(), families -> {
             if (families == null) {
                 return;
             }
             // Sorts orders alphabetically and configures the spinner's adapter
             families.sort(Comparator.naturalOrder());
+            families.add(0, "[none]");
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
                     requireContext(),
                     android.R.layout.simple_spinner_item,
@@ -184,16 +191,18 @@ public class SearchFilterFragment extends Fragment {
     }
 
     /**
-     *
-     * @param familySelected
+     * This method populates the genus dropdown with all the genera that belong
+     * to the selected family. The options are displayed in alphabetical order.
+     * @param familySelected the previously selected family
      */
     private void populateGenusSpinner(String familySelected) {
-        viewModel.getDistinctGenera(familySelected).observe(getViewLifecycleOwner(), genera -> {
+        viewModel.getDistinctGeneraByFamily(familySelected).observe(getViewLifecycleOwner(), genera -> {
             if (genera == null) {
                 return;
             }
             // Sorts orders alphabetically and configures the spinner's adapter
             genera.sort(Comparator.naturalOrder());
+            genera.add(0, "[none]");
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
                     requireContext(),
                     android.R.layout.simple_spinner_item,
@@ -214,6 +223,7 @@ public class SearchFilterFragment extends Fragment {
             }
             // Sorts orders alphabetically and configures the spinner's adapter
             orders.sort(Comparator.naturalOrder());
+            orders.add(0, "[none]");
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
                     requireContext(),
                     android.R.layout.simple_spinner_item,
