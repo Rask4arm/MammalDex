@@ -66,7 +66,7 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/inputPassword"
-                android:fontFamily="@font/chicle"
+                android:fontFamily="@font/input_font"
                 android:hint="@string/hint_password"
                 android:inputType="textPassword"
                 android:importantForAutofill="no"
@@ -88,7 +88,7 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/inputConfirmPassword"
-                android:fontFamily="@font/chicle"
+                android:fontFamily="@font/input_font"
                 android:hint="@string/hint_confirm_password"
                 android:inputType="textPassword"
                 android:importantForAutofill="no"

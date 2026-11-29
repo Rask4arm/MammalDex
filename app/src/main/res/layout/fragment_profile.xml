@@ -16,7 +16,7 @@
         android:textAlignment="center"
         android:textSize="30sp"
         android:textColor="@color/black"
-        android:textStyle="bold"/>
+        android:fontFamily="@font/title_font"/>
 
     <TextView
         android:id="@+id/usernameTextView"
@@ -26,6 +26,7 @@
         android:textAlignment="center"
         android:textSize="32sp"
         android:textColor="@color/black"
+        android:fontFamily="@font/title_font"
         android:textStyle="italic"/>
 
     <!-- Content for About Us Button -->

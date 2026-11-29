@@ -24,7 +24,8 @@
             android:layout_weight="1"
             android:layout_gravity="center_vertical"
             android:text="Order"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            android:fontFamily="@font/title_font"/>
 
         <TextView
             android:id="@+id/textSeenNum"

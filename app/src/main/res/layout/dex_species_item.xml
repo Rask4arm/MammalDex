@@ -26,7 +26,8 @@
             android:layout_gravity="center_vertical"
             android:text="Species Name"
             android:textSize="13sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:fontFamily="@font/title_font"/>
 
         <FrameLayout
             android:layout_width="140dp"
