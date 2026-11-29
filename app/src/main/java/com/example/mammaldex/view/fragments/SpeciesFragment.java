@@ -3,6 +3,7 @@ package com.example.mammaldex.view.fragments;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -88,9 +89,6 @@ public class SpeciesFragment extends Fragment {
         //Set back button
         navigateBack();
 
-        //TODO USING TEST OBJECT
-        sightAdapter.setTest();
-
         //Set the view model to connect to the database
         MammalDexApp app = (MammalDexApp) requireActivity().getApplication();
         viewModel = new ViewModelProvider(this, new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
@@ -162,6 +160,11 @@ public class SpeciesFragment extends Fragment {
             }
         });
 
+        //Set the sighting list of species
+        viewModel.getSpeciesSightings(speciesData.getId()).observe(getViewLifecycleOwner(), sightingsList ->{
+            sightAdapter.setSightings(sightingsList);
+        } );
+
         binding.quickAddButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -225,8 +228,26 @@ public class SpeciesFragment extends Fragment {
      * @param speciesData The species associated with the sighting.
      */
     private void showAddSightingDialog(Species speciesData) {
-
-        // TODO: Display the sighting dialog and retrieve the user's location.
+        try {
+            if (getChildFragmentManager().findFragmentById(R.id.filterContainer) != null) {
+                return; // already open
+            }
+            getChildFragmentManager()
+                    .beginTransaction()
+                    .setReorderingAllowed(true)
+                    .setCustomAnimations(
+                            R.anim.slide_from_bottom,
+                            0,
+                            0,
+                            R.anim.slide_to_bottom
+                    )
+                    .add(R.id.filterContainer, new SeenSpeciesFragment(speciesData))
+                    .addToBackStack(null)
+                    .commit();
+        } catch (Exception e) {
+            Log.d("ERROR", String.valueOf(e));
+            throw new RuntimeException(e);
+        }
 
     }
 

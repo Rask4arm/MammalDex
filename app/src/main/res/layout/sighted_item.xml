@@ -24,33 +24,5 @@
         android:text="CITY, STATE"
         android:textSize="16sp" />
 
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:src="@drawable/vertical_line"
-        android:gravity="center_horizontal"
-        />
-
-
-    <TextView
-        android:id="@+id/sightedDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_marginStart="5dp"
-        android:text="XX/XX/XX"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/sightedTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_marginStart="5dp"
-        android:layout_weight="1"
-        android:text="XX:XX"
-        android:textSize="16sp" />
-
-
 
 </LinearLayout>

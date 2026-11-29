@@ -7,13 +7,14 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.mammaldex.databinding.SightedItemBinding;
+import com.example.mammaldex.model.database.entities.Sighting;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SightedViewAdapter extends RecyclerView.Adapter<SightedViewAdapter.SightViewHolder> {
 
-    public ArrayList<textSightObject> testList = new ArrayList<>();
-
+    public List<Sighting> sightingList = new ArrayList<>();
 
     /**
      * Connects the binding onto the Sighting Item
@@ -45,20 +46,31 @@ public class SightedViewAdapter extends RecyclerView.Adapter<SightedViewAdapter.
     @Override
     public void onBindViewHolder(@NonNull SightViewHolder holder, int position) {
 
-        //USING TEST OBJECT
-        textSightObject currentSight = testList.get(position);
+        //Get current sighting information
+        Sighting currentSighting = sightingList.get(position);
 
-        int number = (position + 1);
+        String numberList = "#" + (position + 1);
 
-        holder.binding.sightedNumber.setText("#" + number);
-        holder.binding.sightedLocation.setText(currentSight.getCityText());
-        holder.binding.sightedDate.setText(currentSight.getDate());
-        holder.binding.sightedTime.setText(currentSight.getTime());
+        String sightCords = String.valueOf(currentSighting.getLatitude() +" "+ currentSighting.getLongitude());
+
+        holder.binding.sightedNumber.setText(numberList);
+        holder.binding.sightedLocation.setText(sightCords);
     }
 
     @Override
     public int getItemCount() {
-        return testList.size();
+        return sightingList.size();
+    }
+
+    /**
+     * Set the list of sightings so UI elements can be created in the Recycler View
+     * @param speciesSightings
+     */
+    public void setSightings(List<Sighting> speciesSightings){
+
+        sightingList.addAll(speciesSightings);
+        notifyDataSetChanged();
+
     }
 
     /**
@@ -75,41 +87,5 @@ public class SightedViewAdapter extends RecyclerView.Adapter<SightedViewAdapter.
     }
 
 
-    //CODE BELOW IS TEST FUNCTIONS
-
-    /**
-     * TODO: TEST OBJECT, MAY BE REMOVE FUTURE DATE
-     */
-    public static class textSightObject{
-        public String cityText;
-        public String date;
-        public String time;
-
-        public textSightObject(String cityText, String date, String time){
-            this.cityText = cityText;
-            this.date = date;
-            this.time = time;
-        }
-
-        public String getCityText(){
-            return cityText;
-        }
-
-        public String getDate(){
-            return date;
-        }
-
-        public String getTime(){
-            return time;
-        }
-    }
-
-    public void setTest(){
-        testList.add(new textSightObject("Ellensburg, WA", "11/24/26", "11:30"));
-        testList.add(new textSightObject("Seattle, WA", "11/01/26", "1:54"));
-        testList.add(new textSightObject("Paris, France", "12/08/04", "23:19"));
-        testList.add(new textSightObject("Canada", "9/11/01", "15:42"));
-        notifyDataSetChanged();
-    }
 
 }

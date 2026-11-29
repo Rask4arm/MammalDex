@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel;
 import com.example.mammaldex.FilterLevel;
 import com.example.mammaldex.model.Repository;
 import com.example.mammaldex.model.TaxonomicGroupingObject;
+import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.ArrayList;
@@ -241,6 +242,10 @@ public class SpeciesViewModel extends ViewModel {
         return repository.getSpeciesBySciName(pattern);
     }
 
+    public LiveData<List<Sighting>> getSpeciesSightings(Long speciesId){
+        return repository.getSightingsBySpecies(speciesId);
+    }
+
     /**
      * Changes the string in the search mutable data so
      * @param searchText the text that you want to search for
@@ -282,6 +287,10 @@ public class SpeciesViewModel extends ViewModel {
      */
     public void setSpeciesAsNotSeen(String sci_name) {
         repository.setSeenFalse(sci_name);
+    }
+
+    public void setNewSighting(List<Sighting> newSighting){
+        repository.insertSighting(newSighting);
     }
 
 }
