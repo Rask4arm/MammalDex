@@ -89,9 +89,6 @@ public class LoginActivity extends AppCompatActivity {
                 });
     }
 
-    // commit comment for file change
-
-
     /**
      * Checks if the edit views have valid inputs
      * @return a boolean value that determines if the inputs are valid

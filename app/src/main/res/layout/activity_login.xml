@@ -81,7 +81,7 @@
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:stateListAnimator="@animator/squish"
+                android:stateListAnimator="@anim/squish"
                 app:cornerRadius="8sp"/>
 
             <ProgressBar
@@ -101,7 +101,7 @@
             android:text="@string/create_account"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:stateListAnimator="@animator/squish"/>
+            android:stateListAnimator="@anim/squish"/>
 
 
 
