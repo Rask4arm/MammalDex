@@ -1,5 +1,8 @@
 package com.example.mammaldex.model.database.sync;
 
+import static java.security.AccessController.getContext;
+
+import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -12,14 +15,13 @@ import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class SyncLogic {
 
@@ -27,6 +29,10 @@ public class SyncLogic {
     SightingDao sightingDao;
     FirebaseFirestore database;
     PreferenceManager preferenceManager;
+
+    public SyncLogic(Context context){
+        this.preferenceManager = new PreferenceManager(context);
+    }
 
     public void syncData() {
         syncSpecies();
@@ -105,11 +111,12 @@ public class SyncLogic {
     }
 
 
-
     /**
      * Function that fetches all cloud data to save into the local dao
      */
-    public void fetchAllSpecies(){
+    public boolean fetchAllSpecies(){
+        AtomicBoolean isSuccessful = new AtomicBoolean(true);
+
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .document(preferenceManager.getString(Constants.KEY_USER_ID))
                 .collection(Constants.KEY_COLLECTION_SPECIES)
@@ -118,23 +125,32 @@ public class SyncLogic {
                     if(task.isSuccessful() && task.getResult() != null && task.getResult().getDocuments().size() > 0){
                         for(DocumentSnapshot documents : task.getResult()){
                             // grab species from dao and set matching values from database
-                            Species species = speciesDao.getById(documents.getLong(Constants.KEY_SPECIES_ID));
-
-                            // set dao values to cloud values
-                            species.setDocumentId(documents.getId());
-                            species.setSeen(documents.getLong(Constants.KEY_SEEN));
-                            species.setUpdatedAt(documents.getLong(Constants.KEY_UPDATED_AT));
-                            species.setSyncStatus(documents.getString(Constants.KEY_SYNC_STATUS));
+                            Species species;
+                            if(documents.getLong(Constants.KEY_SPECIES_ID) != null){
+                                species = speciesDao.getById(documents.getLong(Constants.KEY_SPECIES_ID));
+                                // set dao values to cloud values
+                                species.setDocumentId(documents.getId());
+                                species.setUpdatedAt(documents.getLong(Constants.KEY_UPDATED_AT));
+                                species.setSyncStatus(documents.getString(Constants.KEY_SYNC_STATUS));
+                                species.setSeen(documents.getLong(Constants.KEY_SEEN));
+                            }
 
                         }
+                    } else {
+                        isSuccessful.set(false);
+                        Log.d("Firebase", "fetchAllSpecies method returned failure");
                     }
                 });
+        Log.d("Firebase", "fetchAllSpecies completed");
+        return isSuccessful.get();
     }
 
     /**
      * Function that fetches all sightings cloud data to save into the local dao
      */
-    public void fetchAllSightings(){
+    public boolean fetchAllSightings(){
+        AtomicBoolean isSuccessful = new AtomicBoolean(true);
+
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .document(preferenceManager.getString(Constants.KEY_USER_ID))
                 .collection(Constants.KEY_COLLECTION_SIGHTINGS)
@@ -142,28 +158,35 @@ public class SyncLogic {
                 .addOnCompleteListener(task -> {
                     if(task.isSuccessful() && task.getResult() != null && task.getResult().getDocuments().size() > 0) {
                         for(DocumentSnapshot document : task.getResult()){
-                            Sighting sighting = new Sighting(
-                                    document.getLong(Constants.KEY_SPECIES_ID),
-                                    document.getDouble(Constants.KEY_LATITUDE),
-                                    document.getDouble(Constants.KEY_LONGITUDE)
-                            );
-                            sighting.setDocumentId(document.getId());
-                            sighting.setSyncStatus(document.getString(Constants.KEY_SYNC_STATUS));
-                            sighting.setUpdatedAt(document.getLong(Constants.KEY_UPDATED_AT)); // can also be set as datetime value in firebase
+                            Sighting sighting;
+
+                            if(document.getLong(Constants.KEY_SPECIES_ID) != null){
+                                //sighting = sightingDao.getById(Constants.KEY_DOCUMENT_ID);
+                                //sighting.setDocumentId(document.getId());
+                                //sighting.setSyncStatus(document.getString(Constants.KEY_SYNC_STATUS));
+                                //sighting.setUpdatedAt(document.getLong(Constants.KEY_UPDATED_AT));
+                                //sighting.setSpeciesId(document.getLong(Constants.KEY_SPECIES_ID));
+                            }
+
                             // sighting created
                             // Viggo put in dao?
                         }
+                    } else {
+                        isSuccessful.set(false);
                     }
                 });
+        Log.d("Firebase", "fetchAllSightings completed");
+        return isSuccessful.get();
     }
 
     /**
-     * TODO : This function needs to return boolean for if the login was successful, function don't like it though
+     * A function that fetches the user data from firebase
      * @param email given email from the UI
      * @param pass given password from the UI
      */
-    public void fetchUserProfile(String email, String pass){
+    public boolean fetchUserProfile(String email, String pass){
         database = FirebaseFirestore.getInstance();
+        AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)
                 .whereEqualTo(Constants.KEY_EMAIL, email)
@@ -176,13 +199,22 @@ public class SyncLogic {
                         preferenceManager.putString(Constants.KEY_USER_ID, documentSnapshot.getId());
                         preferenceManager.putString(Constants.KEY_NAME, documentSnapshot.getString(Constants.KEY_NAME));
 
-                        fetchAllSightings();
-                        fetchAllSpecies();
+                        if(!fetchAllSightings()){
+                            isSuccessful.set(false);
+                            Log.d("Firebase", "fetchAllSightings failed to complete successfully");
+                        }
+                        if(!fetchAllSpecies()){
+                            isSuccessful.set(false);
+                            Log.d("Firebase", "fetchAllSpecies failed to complete successfully");
+                        }
 
                     } else {
-
+                        isSuccessful.set(false);
+                        Log.d("Firebase", "fetchUserProfile failed to return successfully");
                     }
                 });
+        Log.d("Firebase", "fetchUserProfile completed");
+        return isSuccessful.get();
     }
 
     // comment for commit to say file change
