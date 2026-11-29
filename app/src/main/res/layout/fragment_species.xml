@@ -28,128 +28,87 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_gravity="center"
-                    app:strokeColor="#000000"
-                    app:strokeWidth="4dp">
+                    android:layout_height="200dp">
 
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:contentDescription="Image of Mammal"
-                        android:scaleType="centerCrop" />
-                </com.google.android.material.card.MaterialCardView>
+                        android:layout_height="200dp"
+                        app:strokeColor="#000000"
+                        app:strokeWidth="4dp"
+                        android:layout_gravity="center">
 
-                <ImageView
-                    android:id="@+id/backBtn"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="top|left"
-                    android:layout_margin="10dp"
-                    android:rotation="90"
-                    android:src="@drawable/icon_arrow"
-                    app:tint="@color/back_red" />
+                        <ImageView
+                            android:id="@+id/mammalImageView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Image of Mammal"
+                            android:scaleType="centerCrop"/>
 
-                <LinearLayout
-                    android:id="@+id/seenIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_gravity="bottom|end"
-                    android:layout_margin="10dp"
-                    android:orientation="horizontal"
-                    tools:ignore="UseCompoundDrawables">
+                    </com.google.android.material.card.MaterialCardView>
 
                     <ImageView
                         android:id="@+id/backBtn"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:layout_gravity="top|start"
-                        android:contentDescription="Sight Icon"
-                        android:src="@drawable/icon_checkmark"
-                        app:tint="@color/selected_green" />
+                        android:layout_gravity="top|left"
+                        android:layout_margin="10dp"
+                        android:rotation="90"
+                        android:src="@drawable/icon_arrow"
+                        app:tint="@color/back_red"/>
 
-                    <TextView
+                    <LinearLayout
+                        android:id="@+id/seenIcon"
                         android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:fontFamily="@font/title_font"
-                        android:gravity="center"
-                        android:text="SEEN"
-                        android:textColor="@color/selected_green"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </FrameLayout>
+                        android:layout_height="40dp"
+                        android:layout_margin="10dp"
+                        android:layout_gravity="bottom|end"
+                        android:orientation="horizontal"
+                        tools:ignore="UseCompoundDrawables">
 
-            <TextView
-                android:id="@+id/mammalName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/title_font"
-                android:text="Mammal Name"
-                android:textSize="35sp" />
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="top|start"
+                            android:contentDescription="Sight Icon"
+                            android:src="@drawable/icon_checkmark"
+                            app:tint="@color/selected_green"/>
 
-            <TextView
-                android:id="@+id/mammalSciName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Scientific Name"
-                android:textSize="25sp"
-                android:textStyle="italic" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="SEEN"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/selected_green"
+                            android:gravity="center"
+                            android:fontFamily="@font/title_font"/>
 
-            <LinearLayout
-                android:id="@+id/otherNameLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical">
+                    </LinearLayout>
+
+
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/mammalName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/title_font"
-                    android:text="Also Known As:"
-                    android:textSize="16sp" />
-
+                    android:text="Mammal Name"
+                    android:textSize="35sp"
+                    android:fontFamily="@font/title_font" />
                 <TextView
                     android:id="@+id/mammalSciName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="(Name, Name, Name)"
-                    android:textSize="16sp" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/title_font"
-                android:text="Wikipedia:"
-                android:textSize="20sp" />
-
-            <TextView
-                android:id="@+id/mammalWikiLink"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:text="Link-----------------------------"
-                android:textColor="@color/primary_green"
-                android:textColorHighlight="#400066CC"
-                android:textSize="16sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical">
+                    android:text="Scientific Name"
+                    android:textSize="25sp"
+                    android:textStyle="italic"/>
 
                 <LinearLayout
                     android:id="@+id/otherNameLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_marginBottom="5dp"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="10dp">
 
                     <TextView
                         android:id="@+id/knownAsText"
@@ -159,16 +118,13 @@
                         android:textSize="16sp"
                         android:fontFamily="@font/title_font" />
 
-                    <Button
-                        android:id="@+id/editSighting"
-                        android:layout_width="100dp"
-                        android:layout_height="40dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginEnd="7dp"
-                        android:fontFamily="@font/title_font"
-                        android:padding="0dp"
-                        android:text="Edit Sighting"
-                        android:textSize="8sp" />
+                    <TextView
+                        android:id="@+id/mammalOtherNames"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="(Name, Name, Name)"
+                        android:textSize="16sp"/>
+
                 </LinearLayout>
 
                 <TextView
@@ -183,10 +139,63 @@
                     android:id="@+id/mammalWikiLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false" />
+                    android:text="Link-----------------------------"
+                    android:textSize="16sp"
+                    android:textColor="@color/primary_green"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:textColorHighlight="#400066CC"
+                    />
+
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="5dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:text="Sightings:"
+                        android:textSize="20sp"
+                        android:fontFamily="@font/title_font" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/editSighting"
+                        android:layout_width="100dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="7dp"
+                        android:padding="0dp"
+                        android:layout_gravity="center_vertical"
+                        android:text="Edit Sighting"
+                        android:textSize="8sp"
+                        style="@style/button_style" />
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/sightedList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                </androidx.recyclerview.widget.RecyclerView>
+
+            </LinearLayout>
+
+
         </LinearLayout>
+
+
     </androidx.core.widget.NestedScrollView>
 
     <!-- Floating Button Container anchored to the bottom -->
@@ -238,5 +247,11 @@
             android:text="Add Sighting"
             android:textSize="20sp" />
     </LinearLayout>
+
+    <!-- Layout for the filter popup overlay -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/filterContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
 </FrameLayout>
