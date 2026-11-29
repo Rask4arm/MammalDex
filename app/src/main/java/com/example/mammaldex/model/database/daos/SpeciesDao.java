@@ -331,5 +331,8 @@ public interface SpeciesDao {
 
     @Query("UPDATE species SET seen = :seenInt WHERE sci_name = :name")
     void updateSeen(String name, int seenInt);
+
+    @Query("UPDATE species ")
+    void update(Species species);
 }
 

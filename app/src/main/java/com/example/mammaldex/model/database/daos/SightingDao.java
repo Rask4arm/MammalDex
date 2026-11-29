@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.example.mammaldex.model.database.entities.Sighting;
+import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
 
@@ -25,5 +26,8 @@ public interface SightingDao {
      */
     @Query("SELECT * FROM sighting")
     List<Sighting> getAll();
+
+    @Query("SELECT * FROM sighting WHERE id = :id")
+    Sighting getById(long id);
 }
 

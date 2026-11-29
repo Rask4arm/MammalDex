@@ -16,6 +16,7 @@ import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -26,7 +27,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class SyncLogic {
 
@@ -44,76 +48,81 @@ public class SyncLogic {
         sightingDao = appDatabase.sightingDao();
     }
 
-    public boolean syncData() {
-        return syncSpecies() && syncSightings();
+    public interface SyncCallback {
+        void onComplete(boolean success);
     }
 
     /**
      * Function that saves local user species data to the cloud
      */
-    public boolean syncSpecies() {
+    // Add an Executor at the class level
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public void syncSpecies(SyncCallback callback) {
         database = FirebaseFirestore.getInstance();
-        Log.d("Firestore", "Species sync started");
-        List<Species> localSpecies = speciesDao.getBySeen();
-        AtomicBoolean isSuccessful = new AtomicBoolean(false);
         SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
         String currentDate = sdf.format(new Date());
+        String userId = preferenceManager.getString(Constants.KEY_USER_ID);
 
-        for (Species local : localSpecies) {
-            // create data map of current species
-            Map<String, Object> species = new HashMap<>();
-            species.put(Constants.KEY_SPECIES_ID, local.getId());
-            species.put(Constants.KEY_SEEN, local.getSeen());
-            species.put(Constants.KEY_SYNC_STATUS, "Synced");
-            species.put(Constants.KEY_UPDATED_AT, currentDate);
+        // 1. Run Room query on a background thread
+        executor.execute(() -> {
+            List<Species> localSpecies = speciesDao.getBySeen();
 
-            if(local.getDocumentId() != null) {
-                // put data to cloud
-                database.collection(Constants.KEY_COLLECTION_USERS)
-                        .document(preferenceManager.getString(Constants.KEY_USER_ID))
-                        .collection(Constants.KEY_COLLECTION_SPECIES)
-                        .document(local.getDocumentId())
-                        .set(species)
-                        .addOnSuccessListener(new OnSuccessListener<Void>() {
-                            @Override
-                            public void onSuccess(Void unused) {
-                                Log.d("Firestore", local.getName() + " synced to cloud");
-                                isSuccessful.set(true);
-                                local.setSyncStatus("Synced");
-                                local.setUpdatedAt(currentDate);
-                            }
-                        }).addOnFailureListener(new OnFailureListener() {
-                            @Override
-                            public void onFailure(@NonNull Exception e) {
-                                Log.d("Firestore", local.getName() + " failed to sync");
-                                isSuccessful.set(false);
-                            }
-                        });
-            } else {
-                database.collection(Constants.KEY_COLLECTION_USERS)
-                        .document(preferenceManager.getString(Constants.KEY_USER_ID))
-                        .collection(Constants.KEY_COLLECTION_SPECIES)
-                        .add(species)
-                        .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
-                            @Override
-                            public void onSuccess(DocumentReference documentReference) {
-                                Log.d("Firestore", local.getName()+" added to cloud");
-                                isSuccessful.set(true);
-                                local.setDocumentId(documentReference.getId());
-                                local.setSyncStatus("Synced");
-                                local.setUpdatedAt(currentDate);
-                            }
-                        }).addOnFailureListener(new OnFailureListener() {
-                            @Override
-                            public void onFailure(@NonNull Exception e) {
-                                Log.d("Firestore", local.getName()+" failed to add to cloud");
-                                isSuccessful.set(false);
-                            }
-                        });
+            if (localSpecies.isEmpty()) {
+                callback.onComplete(true);
+                return;
             }
-        }
-        return isSuccessful.get();
+
+            // Track how many items are left to sync
+            AtomicInteger remaining = new AtomicInteger(localSpecies.size());
+            AtomicBoolean allSucceeded = new AtomicBoolean(true);
+
+            for (Species local : localSpecies) {
+                Map<String, Object> speciesMap = new HashMap<>();
+                speciesMap.put(Constants.KEY_SPECIES_ID, local.getId());
+                speciesMap.put(Constants.KEY_SEEN, local.getSeen());
+                speciesMap.put(Constants.KEY_SYNC_STATUS, "Synced");
+                speciesMap.put(Constants.KEY_UPDATED_AT, currentDate);
+
+                // Determine whether to update existing doc or add new one
+                Task<Void> uploadTask;
+                if (local.getDocumentId() != null) {
+                    uploadTask = database.collection(Constants.KEY_COLLECTION_USERS)
+                            .document(userId)
+                            .collection(Constants.KEY_COLLECTION_SPECIES)
+                            .document(local.getDocumentId())
+                            .set(speciesMap);
+                } else {
+                    DocumentReference newDocRef = database.collection(Constants.KEY_COLLECTION_USERS)
+                            .document(userId)
+                            .collection(Constants.KEY_COLLECTION_SPECIES)
+                            .document(); // Generate ID upfront!
+
+                    local.setDocumentId(newDocRef.getId());
+                    uploadTask = newDocRef.set(speciesMap);
+                }
+
+                uploadTask.addOnSuccessListener(unused -> {
+                    // 2. Save updates back to Room on a background thread
+                    executor.execute(() -> {
+                        local.setSyncStatus("Synced");
+                        local.setUpdatedAt(currentDate);
+                        speciesDao.update(local); // <-- Crucial: actually save to Room!
+
+                        if (remaining.decrementAndGet() == 0) {
+                            callback.onComplete(allSucceeded.get());
+                        }
+                    });
+                }).addOnFailureListener(e -> {
+                    allSucceeded.set(false);
+                    if (remaining.decrementAndGet() == 0) {
+                        callback.onComplete(false);
+                    }
+                });
+            }
+        });
     }
+
 
     /**
      * Function that saves local sighting user data to the cloud
@@ -147,8 +156,8 @@ public class SyncLogic {
                             public void onSuccess(Void unused) {
                                 Log.d("Firestore", local.getSpeciesId() + " synced to cloud");
                                 isSuccessful.set(true);
-                                local.setSyncStatus("Synced");
-                                local.setUpdatedAt(currentDate);
+                                sightingDao.getById(local.getId()).setSyncStatus("Synced");
+                                sightingDao.getById(local.getId()).setUpdatedAt(currentDate);
                             }
                         }).addOnFailureListener(new OnFailureListener() {
                             @Override
@@ -167,9 +176,9 @@ public class SyncLogic {
                             public void onSuccess(DocumentReference documentReference) {
                                 Log.d("Firestore", local.getSpeciesId()+" added to cloud");
                                 isSuccessful.set(true);
-                                local.setDocumentId(documentReference.getId());
-                                local.setSyncStatus("Synced");
-                                local.setUpdatedAt(currentDate);
+                                sightingDao.getById(local.getId()).setDocumentId(documentReference.getId());
+                                sightingDao.getById(local.getId()).setSyncStatus("Synced");
+                                sightingDao.getById(local.getId()).setUpdatedAt(currentDate);
                             }
                         }).addOnFailureListener(new OnFailureListener() {
                             @Override
@@ -188,6 +197,7 @@ public class SyncLogic {
      * Function that fetches all cloud data to save into the local dao
      */
     public boolean fetchAllSpecies(){
+        database = FirebaseFirestore.getInstance();
         AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)
@@ -222,6 +232,7 @@ public class SyncLogic {
      * Function that fetches all sightings cloud data to save into the local dao
      */
     public boolean fetchAllSightings(){
+        database = FirebaseFirestore.getInstance();
         AtomicBoolean isSuccessful = new AtomicBoolean(true);
 
         database.collection(Constants.KEY_COLLECTION_USERS)

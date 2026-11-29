@@ -23,7 +23,7 @@ public class SyncWorker extends Worker {
             if(isSuccessful){
                 return Result.success();
             } else {
-                return Result.retry();
+                return Result.failure();
             }
         } catch (Exception e){
             return Result.failure();
