@@ -43,5 +43,5 @@ After applying the filter options:
 Marking a mammal as "Seen" on the search page and the mammal's page:
 
 <img width="30%" height="2400" alt="Screenshot_20261129_162845_MammalDex" src="https://github.com/user-attachments/assets/ab747d7f-7337-4d2c-9be7-8c2ab6c4ab1f" />
-<img width="33%" height="2400" alt="Screenshot_20261129_162915_MammalDex" src="https://github.com/user-attachments/assets/d5900d69-56cb-4e9b-aab8-a4b2465d4ce7" />
-<img width="33%" height="2400" alt="Screenshot_20261129_163008_MammalDex" src="https://github.com/user-attachments/assets/796f5a2b-0339-4e1c-8d5c-a390cafc1c6a" />
+<img width="30%" height="2400" alt="Screenshot_20261129_162915_MammalDex" src="https://github.com/user-attachments/assets/d5900d69-56cb-4e9b-aab8-a4b2465d4ce7" />
+<img width="30%" height="2400" alt="Screenshot_20261129_163008_MammalDex" src="https://github.com/user-attachments/assets/796f5a2b-0339-4e1c-8d5c-a390cafc1c6a" />
