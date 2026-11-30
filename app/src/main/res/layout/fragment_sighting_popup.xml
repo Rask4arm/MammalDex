@@ -79,8 +79,9 @@
 
             <EditText
                 android:id="@+id/inputLatitude"
-                android:layout_width="230dp"
+                android:layout_width="0dp"
                 android:layout_height="25dp"
+                android:layout_weight="1"
                 android:layout_marginEnd="3dp"
                 android:layout_gravity="center"
                 android:gravity="start|center_vertical"
@@ -113,8 +114,9 @@
 
             <EditText
                 android:id="@+id/inputLongitude"
-                android:layout_width="230dp"
+                android:layout_width="0dp"
                 android:layout_height="25dp"
+                android:layout_weight="1"
                 android:layout_gravity="center"
                 android:layout_marginEnd="3dp"
                 android:hint="Longitude"
@@ -137,7 +139,8 @@
                 android:layout_weight="2"
                 android:layout_gravity="center_vertical"
                 android:text="Get Location"
-                android:textSize="20sp"
+                android:textSize="11sp"
+                android:maxLines="1"
                 style="@style/button_style"
                 android:autoSizeTextType="uniform"
                 />
@@ -154,9 +157,10 @@
                 android:layout_weight="2"
                 android:layout_gravity="center_horizontal"
                 android:text="Add Sighting"
-                android:textSize="20sp"
+                android:textSize="11sp"
                 style="@style/button_style"
-                android:autoSizeTextType="uniform"/>
+                android:autoSizeTextType="uniform"
+                android:maxLines="1"/>
 
         </LinearLayout>
 
