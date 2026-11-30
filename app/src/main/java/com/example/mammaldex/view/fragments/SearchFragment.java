@@ -11,6 +11,7 @@ import android.widget.PopupWindow;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -99,6 +100,8 @@ public class SearchFragment extends Fragment {
         searchEditText.setFilters(new InputFilter[] {
                 new InputFilter.LengthFilter(45)
         });
+
+        searchEditText.setTextColor(ContextCompat.getColor(searchView.getContext(), R.color.text_pure_black));
     }
 
     /**

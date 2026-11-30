@@ -50,7 +50,7 @@
                 android:layout_marginStart="10dp"
                 android:src="@drawable/icon_link"
                 android:contentDescription="Icon Link"
-                app:tint="@color/white"
+                app:tint="@color/text_color"
                 android:clickable="true"
                 android:focusable="true"/>
 
@@ -70,7 +70,7 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/icon_plus"
                     android:contentDescription="Icon Add"
-                    app:tint="@color/white"
+                    app:tint="@color/text_color"
                     />
 
                 <ImageView
@@ -79,7 +79,7 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/icon_minus"
                     android:contentDescription="Icon Remove"
-                    app:tint="@color/white"
+                    app:tint="@color/text_color"
                     android:visibility="invisible"
                     />
             </FrameLayout>
@@ -91,7 +91,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_gravity="bottom|center_vertical"
-            android:background="@drawable/bg_bottom_gradiant">
+            android:background="@drawable/bg_bottom_gradiant"
+            android:layout_margin="3dp">
 
             <TextView
                 android:id="@+id/mammalName"
@@ -100,10 +101,10 @@
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="20dp"
                 android:text="Mammal Name"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                style="@style/shadowText"/>
+                android:textColor="@color/text_color"
+                android:textSize="12sp"
+                style="@style/shadowText"
+                android:fontFamily="@font/title_font"/>
 
             <TextView
                 android:id="@+id/mammalSciName"
@@ -115,7 +116,7 @@
                 android:textSize="10sp"
                 android:textStyle="italic"
                 android:text="Sci Name"
-                android:textColor="@color/white"
+                android:textColor="@color/text_color"
                 style="@style/shadowText"/>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

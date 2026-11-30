@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -7,29 +7,43 @@
     android:layout_height="match_parent"
     android:clipToPadding="false"
     android:overScrollMode="never"
-    android:padding="24dp"
     android:scrollbars="none"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
     android:animateLayoutChanges="true"
-    tools:context=".view.activities.CreateAccountActivity">
+    tools:context=".view.activities.CreateAccountActivity"
+    android:background="@color/background">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:contentDescription="Header"
+        android:scaleType="fitXY"
+        android:src="@drawable/img_header_empty" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center_vertical"
+        android:gravity="center"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
         android:orientation="vertical">
+
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/label_create_account"
-            android:textSize="30sp"
-            android:textStyle="bold"/>
+            android:textSize="32sp"
+            android:fontFamily="@font/title_font"/>
 
         <!-- Name Field -->
         <EditText
             android:id="@+id/inputName"
-            android:layout_marginTop="60dp"
+            android:layout_marginTop="20dp"
             android:hint="@string/hint_name"
             android:imeOptions="actionNext"
             android:importantForAutofill="no"
@@ -58,11 +72,11 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             app:endIconMode="password_toggle"
             app:endIconTint="@color/show_password_icon"
             app:hintEnabled="false"
-            app:boxBackgroundMode="none">
+            app:boxBackgroundMode="none"
+            android:layout_marginTop="20dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/inputPassword"
@@ -80,11 +94,11 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             app:endIconMode="password_toggle"
             app:endIconTint="@color/show_password_icon"
             app:hintEnabled="false"
-            app:boxBackgroundMode="none">
+            app:boxBackgroundMode="none"
+            android:layout_marginTop="20dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/inputConfirmPassword"
@@ -107,11 +121,12 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonSignUp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="20dp"
+                android:layout_height="60dp"
                 android:text="@string/btn_sign_up"
                 android:textSize="20sp"
                 app:cornerRadius="8sp"
+                android:backgroundTint="@color/primary_green"
+                android:textColor="@color/text_color"
                 style="@style/button_style"
                 android:autoSizeTextType="uniform"/>
 
@@ -128,14 +143,22 @@
             android:id="@+id/textLogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="5dp"
             android:text="@string/text_login"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:stateListAnimator="@anim/squish"/>
+            android:stateListAnimator="@anim/squish"
+            android:fontFamily="@font/title_font"/>
 
 
 
     </LinearLayout>
 
-</ScrollView>
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:contentDescription="Footer"
+        android:scaleType="fitXY"
+        android:src="@drawable/img_footer" />
+
+</LinearLayout>
