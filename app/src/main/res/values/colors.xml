@@ -36,4 +36,13 @@
     <color name="selected_green">#c2e8c1</color>
     <color name="back_red">#DBAEAE</color>
 
+    <!-- Dex Colors -->
+    <color name="dex_gray">#A6ACA6</color>
+    <color name="dex_green">#c2e8c1</color>
+    <color name="dex_white">#FFFFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name='text_color'>#FFFFFFFF</color>
+    <color name='dex_text'>#47434D</color>
+    <color name="text_pure_black">#FF000000</color>
 </resources>

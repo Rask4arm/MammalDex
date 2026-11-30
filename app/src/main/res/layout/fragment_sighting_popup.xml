@@ -55,6 +55,7 @@
             android:text="Add Sighting"
             android:fontFamily="@font/title_font"
             android:textSize="20sp"
+            android:textColor="@color/text_pure_black"
             />
 
         <LinearLayout
@@ -73,7 +74,8 @@
                 android:textSize="16sp"
                 android:autoSizeTextType="uniform"
                 android:maxLines="1"
-                android:fontFamily="@font/title_font"/>
+                android:fontFamily="@font/title_font"
+                android:textColor="@color/text_pure_black"/>
 
             <EditText
                 android:id="@+id/inputLatitude"
@@ -106,7 +108,8 @@
                 android:fontFamily="@font/title_font"
                 android:textSize="16sp"
                 android:autoSizeTextType="uniform"
-                android:maxLines="1"/>
+                android:maxLines="1"
+                android:textColor="@color/text_pure_black"/>
 
             <EditText
                 android:id="@+id/inputLongitude"

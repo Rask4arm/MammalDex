@@ -56,7 +56,8 @@
             android:gravity="center"
             android:text="@string/filter_header"
             android:fontFamily="@font/title_font"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            android:textColor="@color/text_pure_black"/>
 
         <LinearLayout
             android:layout_width="300dp"
@@ -74,13 +75,15 @@
                 android:textSize="20sp"
                 android:autoSizeTextType="uniform"
                 android:maxLines="1"
+                android:textColor="@color/text_pure_black"
                 />
 
             <Spinner
                 android:id="@+id/orderSpinner"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1" />
+                android:layout_weight="1"
+                android:textColor="@color/text_pure_black"/>
 
         </LinearLayout>
 
@@ -99,14 +102,16 @@
                 android:fontFamily="@font/title_font"
                 android:textSize="20sp"
                 android:autoSizeTextType="uniform"
-                android:maxLines="1"/>
+                android:maxLines="1"
+                android:textColor="@color/text_pure_black"/>
 
             <Spinner
                 android:id="@+id/familySpinner"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:enabled="false"/>
+                android:enabled="false"
+                android:textColor="@color/text_pure_black"/>
 
         </LinearLayout>
 
@@ -125,14 +130,16 @@
                 android:fontFamily="@font/title_font"
                 android:textSize="20sp"
                 android:autoSizeTextType="uniform"
-                android:maxLines="1"/>
+                android:maxLines="1"
+                android:textColor="@color/text_pure_black"/>
 
             <Spinner
                 android:id="@+id/genusSpinner"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:enabled="false"/>
+                android:enabled="false"
+                android:textColor="@color/text_pure_black"/>
 
         </LinearLayout>
 

@@ -31,7 +31,8 @@
             android:contentDescription="Back Button"
             android:stateListAnimator="@anim/squish"
             android:src="@drawable/icon_arrow"
-            android:rotation="90"/>
+            android:rotation="90"
+            app:tint="@color/black" />
 
         <TextView
             android:layout_width="0dp"

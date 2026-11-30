@@ -27,6 +27,7 @@
             android:text="Species Name"
             android:textSize="12sp"
             android:textStyle="bold"
+            android:textColor="@color/text_pure_black"
             android:autoSizeTextType="uniform"
             android:maxLines="3"
             android:fontFamily="@font/title_font"/>

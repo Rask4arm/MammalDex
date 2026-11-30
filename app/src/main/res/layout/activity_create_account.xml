@@ -126,7 +126,7 @@
                 android:textSize="20sp"
                 app:cornerRadius="8sp"
                 android:backgroundTint="@color/primary_green"
-                android:textColor="@color/white"
+                android:textColor="@color/text_color"
                 style="@style/button_style"
                 android:autoSizeTextType="uniform"/>
 
