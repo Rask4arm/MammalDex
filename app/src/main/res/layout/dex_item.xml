@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/dexItem"
     android:layout_width="match_parent"
     android:layout_height="50dp">
@@ -27,7 +28,8 @@
             android:textSize="20sp"
             android:autoSizeTextType="uniform"
             android:maxLines="1"
-            android:fontFamily="@font/title_font"/>
+            android:fontFamily="@font/title_font"
+            android:textColor="@color/dex_text"/>
 
         <TextView
             android:id="@+id/textSeenNum"
@@ -36,14 +38,16 @@
             android:layout_gravity="center_vertical"
             android:text="000"
             android:textSize="20sp"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:textColor="@color/dex_text"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:text="/"
             android:textSize="20sp"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:textColor="@color/dex_text"/>
         <TextView
             android:id="@+id/textTotalNum"
             android:layout_width="wrap_content"
@@ -51,13 +55,15 @@
             android:layout_gravity="center_vertical"
             android:text="000"
             android:textSize="20sp"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:textColor="@color/dex_text"/>
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="5dp"
-            android:src="@drawable/icon_arrow"/>
+            android:src="@drawable/icon_arrow"
+            app:tint="@color/dex_text"/>
 
     </LinearLayout>
 

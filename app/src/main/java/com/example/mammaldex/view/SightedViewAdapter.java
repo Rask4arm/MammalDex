@@ -68,6 +68,7 @@ public class SightedViewAdapter extends RecyclerView.Adapter<SightedViewAdapter.
      */
     public void setSightings(List<Sighting> speciesSightings){
 
+        sightingList.clear();
         sightingList.addAll(speciesSightings);
         notifyDataSetChanged();
 

@@ -1,8 +1,10 @@
 package com.example.mammaldex.view;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -85,7 +88,14 @@ public class SearchViewAdapter extends RecyclerView.Adapter<SearchViewAdapter.Sp
      */
     @Override
     public void onBindViewHolder(@NonNull SpeciesViewHolder holder, int position) {
+
+        //Get species info
         Species currentSpecies = species.get(position);
+
+        //Get the current stoke color for the mammaldex
+        int strokeColor = ContextCompat.getColor(holder.mammalCard.getContext(), R.color.black);
+
+        //Bind listeners to the add/remoce icon
         holder.bind(currentSpecies, addListener);
         holder.bind(currentSpecies, removeListener);
 
@@ -95,16 +105,14 @@ public class SearchViewAdapter extends RecyclerView.Adapter<SearchViewAdapter.Sp
 
         holder.imageViewSightAdd.setVisibility(View.VISIBLE);
         holder.imageViewSightRemove.setVisibility(View.INVISIBLE);
-        holder.mammalCard.setStrokeColor(Color.parseColor("#000000"));
-        holder.mammalCard.setStrokeWidth(16);
+        holder.mammalCard.setStrokeColor(strokeColor);
+        holder.mammalCard.setStrokeWidth((int) dpToPx(4f, holder.mammalCard.getContext()));
 
         if (currentSpecies.getSeen() == 1) {
-
-            System.out.println(currentSpecies.getName());
-            //sets outline to green and wider
-            holder.mammalCard.setStrokeColor(Color.parseColor("#008000"));
-            int currentStrokeWidth = holder.mammalCard.getStrokeWidth();
-            holder.mammalCard.setStrokeWidth(24);
+            //sets stroke outline to green and wider;
+            strokeColor = ContextCompat.getColor(holder.mammalCard.getContext(), R.color.highlight_green);
+            holder.mammalCard.setStrokeColor(strokeColor);
+            holder.mammalCard.setStrokeWidth((int) dpToPx(5f, holder.mammalCard.getContext()));;
 
             //replaces plus-button with minus-button
             holder.imageViewSightAdd.setVisibility(View.INVISIBLE);
@@ -222,5 +230,16 @@ public class SearchViewAdapter extends RecyclerView.Adapter<SearchViewAdapter.Sp
             return input;
         }
         return input.substring(0, 1).toUpperCase() + input.substring(1);
+    }
+
+    /**
+     * Helper function that converts a DP number into pixels
+     * @param neededDp A float that represents the target dp
+     * @param context the context of the view
+     * @return A float of pixels that represents the dp
+     */
+    public static float dpToPx(Float neededDp, Context context){
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, neededDp,
+                context.getResources().getDisplayMetrics());
     }
 }

@@ -55,6 +55,7 @@
             android:text="Add Sighting"
             android:fontFamily="@font/title_font"
             android:textSize="20sp"
+            android:textColor="@color/text_pure_black"
             />
 
         <LinearLayout
@@ -73,7 +74,8 @@
                 android:textSize="16sp"
                 android:autoSizeTextType="uniform"
                 android:maxLines="1"
-                android:fontFamily="@font/title_font"/>
+                android:fontFamily="@font/title_font"
+                android:textColor="@color/text_pure_black"/>
 
             <EditText
                 android:id="@+id/inputLatitude"
@@ -106,7 +108,8 @@
                 android:fontFamily="@font/title_font"
                 android:textSize="16sp"
                 android:autoSizeTextType="uniform"
-                android:maxLines="1"/>
+                android:maxLines="1"
+                android:textColor="@color/text_pure_black"/>
 
             <EditText
                 android:id="@+id/inputLongitude"
@@ -129,22 +132,27 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGetLocation"
-                android:layout_width="150dp"
+                android:layout_width="0dp"
                 android:layout_height="50dp"
+                android:layout_weight="2"
                 android:layout_gravity="center_vertical"
-                android:layout_margin="20dp"
                 android:text="Get Location"
                 android:textSize="20sp"
                 style="@style/button_style"
                 android:autoSizeTextType="uniform"
                 />
 
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"/>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddSighting"
-                android:layout_width="150dp"
+                android:layout_width="0dp"
                 android:layout_height="50dp"
+                android:layout_weight="2"
                 android:layout_gravity="center_horizontal"
-                android:layout_margin="20dp"
                 android:text="Add Sighting"
                 android:textSize="20sp"
                 style="@style/button_style"
