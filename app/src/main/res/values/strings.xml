@@ -26,10 +26,10 @@
     <string name="filter_scientific">Scientific Name</string>
     <string name="filter_other">Other Names</string>
     <string name="acknowledgements">We want to thank the fine people at the Mammal Diversity
-        Database that have a free database that we could use to fill in our own database.
-        We also want to thank wikipedia who provided all the images we used for the different
-        species. This app was made in the class CS 460 at Central Washington University under
-        the guidance of Dr. Shangyue Zhu</string>
+        Database that provided the database we used to construct our application\'s database.
+        We also want to thank Wikipedia, which provided all the images used for the
+        species. This app was made for CS 460: Software Engineering for Mobile Devices at
+        Central Washington University under the guidance of Dr. Shangyue Zhu</string>
     <string name="viggo_ringsby">Viggo Ringsby</string>
     <string name="viggo_description">Words</string>
     <string name="ethan_rocklin">Ethan Rocklin</string>
@@ -37,7 +37,7 @@
     <string name="alan_ruelas">Alan Ruelas-Cordova</string>
     <string name="alan_description">I\'m a student at Central Washington University studying Computer Science. My contribution to the app was developing the User Interfaces on most pages to ensure the application has excellent user-friendly experience.</string>
     <string name="jane_whitmore">Jane Whitmore</string>
-    <string name="jane_description">Words</string>
+    <string name="jane_description">I\'m a senior Computer Science student at Central Washington University. For the app I developed the cloud database and the functionality to synchronize the local database with the cloud.</string>
     <string name="gerardo_lopez">Gerardo Lopez-Medina</string>
     <string name="gerado_description">Words</string>
     <string name="btn_apply_filter">Apply</string>
