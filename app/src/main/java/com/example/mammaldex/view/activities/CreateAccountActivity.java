@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.mammaldex.databinding.ActivityCreateAccountBinding;
 import com.example.mammaldex.model.database.sync.SyncLogic;
+import com.example.mammaldex.model.database.sync.SyncScheduler;
 import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -71,6 +72,7 @@ public class CreateAccountActivity extends AppCompatActivity {
                         if(success){
                             Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            SyncScheduler.schedulePeriodicSync(getApplicationContext());
                             startActivity(intent);
                         } else {
                             loading(false);

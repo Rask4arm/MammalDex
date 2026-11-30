@@ -18,8 +18,6 @@ public class MammalDexApp extends Application {
         super.onCreate();
         database = AppDatabase.getInstance(this);
         repository = new Repository(database, this);
-        SyncScheduler.schedulePeriodicSync(this);
-        SyncScheduler.scheduleSync(this);
     }
 
     // Getter methods
