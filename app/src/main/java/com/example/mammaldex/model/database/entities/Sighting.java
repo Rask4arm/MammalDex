@@ -37,7 +37,7 @@ public class Sighting {
     public double longitude;
 
     @ColumnInfo(name = "updated_at")
-    private Long updatedAt;
+    private String updatedAt;
     @ColumnInfo(name = "sync_status")
     private String syncStatus;
 
@@ -77,7 +77,7 @@ public class Sighting {
         return longitude;
     }
 
-    public Long getUpdatedAt() {
+    public String getUpdatedAt() {
         return updatedAt;
     }
 
@@ -91,7 +91,7 @@ public class Sighting {
 
     public void setDocumentId(String documentId){this.documentId = documentId;}
 
-    public void setUpdatedAt(Long updatedAt) {
+    public void setUpdatedAt(String updatedAt) {
         this.updatedAt = updatedAt;
     }
 

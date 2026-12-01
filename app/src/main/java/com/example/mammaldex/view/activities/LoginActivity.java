@@ -93,6 +93,34 @@ public class LoginActivity extends AppCompatActivity {
         String passwordTrimmed = binding.inputPassword.getText().toString().trim();
         return isValidEmail(emailTrimmed) && isValidPassword(passwordTrimmed);
     }
+  
+  
+    private void signIn() {
+        loading(true);
+
+        SyncLogic logic = new SyncLogic(getApplicationContext());
+
+        logic.fetchUserProfile(binding.inputEmail.getText().toString(), binding.inputPassword.getText().toString(), new SyncLogic.SyncCallback() {
+            @Override
+            public void onComplete(boolean success) {
+                if(success){
+                    highlightInputField(binding.inputEmail, TriState.TRUE);
+                    highlightInputField(binding.inputPassword, TriState.TRUE);
+                    Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    SyncScheduler.schedulePeriodicSync(getApplicationContext());
+                    startActivity(intent);
+                } else {
+                    loading(false);
+                    highlightInputField(binding.inputEmail, TriState.FALSE);
+                    highlightInputField(binding.inputPassword, TriState.FALSE);
+                    showToast("Unable to sign in. Please check your email and password.");
+                }
+            }
+        });
+
+    }
+ 
 
     /**
      * This method validates that the user entered a validly formatted email address.
@@ -141,28 +169,6 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * creates the firebase instance connection and attempts to log in the user
-     */
-    private void signIn() {
-        loading(true);
-
-        SyncLogic logic = new SyncLogic(getApplicationContext());
-        if(logic.fetchUserProfile(binding.inputEmail.getText().toString(), binding.inputPassword.getText().toString())) {
-            // Highlights input fields with green indicating valid credentials
-            highlightInputField(binding.inputEmail, TriState.TRUE);
-            highlightInputField(binding.inputPassword, TriState.TRUE);
-            // Initiates main activity intent
-            Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-        } else {
-            loading(false);
-            highlightInputField(binding.inputEmail, TriState.FALSE);
-            highlightInputField(binding.inputPassword, TriState.FALSE);
-            showToast("Unable to sign in. Please check your email and password.");
-        }
-    }
 
     /**
      * Creates and shows a toast message based on the message given

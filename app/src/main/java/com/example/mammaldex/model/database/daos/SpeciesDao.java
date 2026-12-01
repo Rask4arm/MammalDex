@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.example.mammaldex.model.TaxonomicGroupingObject;
+import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.entities.Species;
 
 import java.util.List;
@@ -26,8 +27,13 @@ public interface SpeciesDao {
      * This method gets all species in the local database from the species table.
      * @return a LiveData object with a list of all species.
      */
+
     @Query("SELECT * FROM species")
-    LiveData<List<Species>> getAll();
+    List<Species> getAll();
+
+
+    @Query("SELECT * FROM species WHERE seen = 1")
+    List<Species> getBySeen();
 
     /**
      * This method gets all species in the local database from the species table
@@ -326,5 +332,16 @@ public interface SpeciesDao {
 
     @Query("UPDATE species SET seen = :seenInt WHERE sci_name = :name")
     void updateSeen(String name, int seenInt);
+
+    @Query("UPDATE species" +
+            " SET documentId = :documentId," +
+            " seen = :seen," +
+            " sync_status = :syncStatus," +
+            " updated_at = :updatedAt"+
+            " WHERE id = :id")
+    void update(Long id, String documentId, Long seen, String syncStatus, String updatedAt);
+
+    @Query("SELECT * FROM species WHERE documentId = :documentId")
+    Species getByDocumentId(String documentId);
 }
 

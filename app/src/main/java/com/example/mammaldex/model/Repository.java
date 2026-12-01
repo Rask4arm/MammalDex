@@ -30,7 +30,7 @@ public class Repository {
     }
 
     //Getters and setters
-    public LiveData<List<Species>> getAllSpecies() {
+    public List<Species> getAllSpecies() {
         return speciesDao.getAll();
     }
 

@@ -15,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.mammaldex.TriState;
 import com.example.mammaldex.databinding.ActivityCreateAccountBinding;
+import com.example.mammaldex.model.database.sync.SyncLogic;
+import com.example.mammaldex.model.database.sync.SyncScheduler;
 import com.example.mammaldex.viewModels.Constants;
 import com.example.mammaldex.viewModels.PreferenceManager;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -181,7 +183,7 @@ public class CreateAccountActivity extends AppCompatActivity {
         }
         return true;
     }
-
+  
 
     /**
      * This method validates that the user entered a validly formatted email address.
@@ -280,41 +282,38 @@ public class CreateAccountActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
     }
 
-    /**
-     * Creates the firebase instance connection and attempts to save the input information to firestore
-     */
+  /**
+    * creates the firebase instance connection and attempts to save the input information to firestore
+    */
     private void signUp(){
-        // check loading
+        //check loading
         loading(true);
+      
+        //post to firebase
+        SyncLogic logic = new SyncLogic(getApplicationContext());
 
-        // post to firebase
-        FirebaseFirestore database = FirebaseFirestore.getInstance();
-        HashMap<String,String> user = new HashMap<>();
-        user.put(Constants.KEY_NAME, binding.inputName.getText().toString());
-        user.put(Constants.KEY_EMAIL, binding.inputEmail.getText().toString());
-        user.put(Constants.KEY_PASSWORD, binding.inputPassword.getText().toString());
-
-        database.collection(Constants.KEY_COLLECTION_USERS)
-                .add(user)
-                .addOnSuccessListener(
-                        documentReference -> {
+        logic.createNewAccount(binding.inputEmail.getText().toString(),
+                binding.inputPassword.getText().toString(),
+                binding.inputName.getText().toString(),
+                new SyncLogic.SyncCallback() {
+                    @Override
+                    public void onComplete(boolean success) {
+                        if(success){
                             // Highlights input fields with green indicating valid credentials
                             highlightInputField(binding.inputName, TriState.TRUE);
                             highlightInputField(binding.inputEmail, TriState.TRUE);
                             highlightInputField(binding.inputPassword, TriState.TRUE);
                             highlightInputField(binding.inputConfirmPassword, TriState.TRUE);
-
-                            preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN, true);
-                            preferenceManager.putString(Constants.KEY_NAME, binding.inputName.getText().toString());
-                            preferenceManager.putString(Constants.KEY_USER_ID, documentReference.getId());
-
+                          
                             Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            SyncScheduler.schedulePeriodicSync(getApplicationContext());
                             startActivity(intent);
-
-                        }).addOnFailureListener(exception -> {
-                    loading(false);
-                    showToast(exception.getMessage());
+                        } else {
+                            loading(false);
+                            showToast("Unable to sign in");
+                        }
+                    }
                 });
     }
 }
