@@ -7,7 +7,7 @@ plugins {
 // Load the secrets.properties file.
 val secretsProperties = Properties()
 
-val secretsFile = rootProject.file("secrets.properties")
+val secretsFile = rootProject.file("secret.properties")
 
 if (secretsFile.exists()) {
     secretsFile.inputStream().use {
