@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/selected_green</item>
+    </style>
+    <style name="input_field">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:fontFamily">@font/input_font</item>
+        <item name="android:background">@drawable/background_input_field</item>
+        <item name="android:imeOptions">actionNext</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">@color/text_pure_black</item>
+        <item name="android:textColorHint">@color/hint_text</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="input_field_popup" parent="Widget.AppCompat.EditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:fontFamily">@font/input_font</item>
+        <item name="android:background">@drawable/background_input_field</item>
+        <item name="android:imeOptions">actionNext</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:textColor">@color/text_pure_black</item>
+        <item name="android:textColorHint">@color/hint_text</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="filter_options">
+        <item name="android:layout_width">90dp</item>
+        <item name="android:layout_height">120dp</item>
+    </style>
+
+    <style name="profile_style" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">90dp</item>
+        <item name="android:layout_height">120dp</item>
+        <item name="strokeColor">@color/primary_green</item>
+        <item name="strokeWidth">3dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="cardCornerRadius">10dp</item>
+        <item name="cardElevation">8dp</item>
+
+    </style>
+    
+    <style name="button_style">
+        <item name="android:textColor">@color/text_color</item>
+        <item name="backgroundTint">@color/primary_green</item>
+        <item name="android:fontFamily">@font/title_font</item>
+        <item name="android:stateListAnimator">@anim/squish</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+
+
+
+</resources>

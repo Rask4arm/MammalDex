@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="75dp"
+    android:padding="10dp"
+    android:orientation="horizontal"
+    android:background="@drawable/background_input_field">
+
+    <TextView
+        android:id="@+id/sightedNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:text="#."
+        android:textSize="30sp"
+        android:textColor="@color/text_pure_black"/>
+
+    <TextView
+        android:id="@+id/sightedLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="5dp"
+        android:text="CITY, STATE"
+        android:textSize="16sp"
+        android:textColor="@color/text_pure_black"/>
+
+
+</LinearLayout>

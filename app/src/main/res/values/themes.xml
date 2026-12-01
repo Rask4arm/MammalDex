@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MammalDex" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:fontFamily">@font/default_font_family</item>
+    </style>
+
+    <style name="Theme.MammalDex" parent="Base.Theme.MammalDex" />
+
+    <style name="shadowText">
+        <item name="android:shadowColor">#80000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">5</item>
+    </style>
+
+    <!---Added a circular border for images-->
+    <style name="CircularImageView">
+      <item name="cornerSize">50%</item>
+    </style>
+</resources>

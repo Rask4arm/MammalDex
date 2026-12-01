@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">MammalDex</string>
+    <string name="btn_about_us">About Us</string>
+    <string name="btn_acknowledgements">Acknowledgements</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_logout">Logout</string>
+    <string name="btn_resync">Resync Data</string>
+    <string name="btn_sign_up">Sign Up</string>
+    <string name="create_account">Create New Account</string>
+    <string name="header_about_us">About Us</string>
+    <string name="header_profile">Profile</string>
+    <string name="header_acknowledgements">Acknowledgements</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_password">Password</string>
+    <string name="label_create_account">Create New Account</string>
+    <string name="label_login">Login</string>
+    <string name="label_welcome">Welcome to MammalDex!</string>
+    <string name="no_search_results">No mammals found!\n</string>
+    <string name="text_login">Login</string>
+    <string name="hint_search_bar">Search for a mammal</string>
+    <string name="description_no_results">No mammals found. The monkey is sad.</string>
+    <string name="description_search_filter">Search filter button</string>
+    <string name="filter_common">Common Name</string>
+    <string name="filter_scientific">Scientific Name</string>
+    <string name="filter_other">Other Names</string>
+    <string name="acknowledgements">We want to thank the fine people at the Mammal Diversity
+        Database that provided the database we used to construct our application\'s database.
+        We also want to thank Wikipedia, which provided all the images used for the
+        species. This app was made for CS 460: Software Engineering for Mobile Devices at
+        Central Washington University under the guidance of Dr. Shangyue Zhu</string>
+    <string name="viggo_ringsby">Viggo Ringsby</string>
+    <string name="viggo_description">Words</string>
+    <string name="ethan_rocklin">Ethan Rocklin</string>
+    <string name="ethan_description">I am a senior Computer Science student at Central Washington University. My contributions were focused on the search and filter features, and I supported the development other features when needed.</string>
+    <string name="alan_ruelas">Alan Ruelas-Cordova</string>
+    <string name="alan_description">I\'m a student at Central Washington University studying Computer Science. My contribution to the app was developing the User Interfaces on most pages to ensure the application has excellent user-friendly experience.</string>
+    <string name="jane_whitmore">Jane Whitmore</string>
+    <string name="jane_description">I\'m a senior Computer Science student at Central Washington University. For the app I developed the cloud database and the functionality to synchronize the local database with the cloud.</string>
+    <string name="gerardo_lopez">Gerardo Lopez-Medina</string>
+    <string name="gerado_description">Words</string>
+    <string name="btn_apply_filter">Apply</string>
+    <string name="filter_field_genus">Genus:</string>
+    <string name="filter_field_family">Family:</string>
+    <string name="filter_field_order">Order:</string>
+    <string name="filter_header">Filter Species By:</string>
+    <string name="description_exit_btn">Exit Button</string>
+</resources>
