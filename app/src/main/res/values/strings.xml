@@ -31,7 +31,7 @@
         species. This app was made for CS 460: Software Engineering for Mobile Devices at
         Central Washington University under the guidance of Dr. Shangyue Zhu</string>
     <string name="viggo_ringsby">Viggo Ringsby</string>
-    <string name="viggo_description">Words</string>
+    <string name="viggo_description">I am a computer science student at NTNU in Trondheim, Norway, who is currently doing an exchange semester at Central Washington University. This app was one that I had dreamed of for a long time. I was in charge of creating the skeleton for the project and managing the local database.</string>
     <string name="ethan_rocklin">Ethan Rocklin</string>
     <string name="ethan_description">I am a senior Computer Science student at Central Washington University. My contributions were focused on the search and filter features, and I supported the development other features when needed.</string>
     <string name="alan_ruelas">Alan Ruelas-Cordova</string>
