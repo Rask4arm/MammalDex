@@ -15,9 +15,18 @@ public class SyncWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
+        SyncLogic logic = new SyncLogic(getApplicationContext());
 
-        // TODO : Call Sync Class here
+        try{
+            boolean isSuccessful = logic.syncData();
 
-        return Result.success();
+            if(isSuccessful){
+                return Result.success();
+            } else {
+                return Result.failure();
+            }
+        } catch (Exception e){
+            return Result.failure();
+        }
     }
 }
