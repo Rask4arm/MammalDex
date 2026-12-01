@@ -121,6 +121,7 @@ public class SeenSpeciesFragment extends Fragment {
         sightingList.add(newSighting);
 
         viewModel.setNewSighting(sightingList);
+        viewModel.setSpeciesAsSeen(currentSpecies.getSciName());
         closePopup();
     }
 
