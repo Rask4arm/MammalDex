@@ -298,7 +298,7 @@ public interface SpeciesDao {
      * @return a Species object that corresponds to the identification number
      */
     @Query("SELECT * FROM species WHERE id = :id")
-    Species getById(long id);
+    LiveData<Species> getById(long id);
 
     /**
      * This method prototype deletes all rows in the "species" table.
