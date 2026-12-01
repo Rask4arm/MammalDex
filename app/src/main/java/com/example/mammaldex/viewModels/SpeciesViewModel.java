@@ -235,13 +235,21 @@ public class SpeciesViewModel extends ViewModel {
     }
 
     /**
-     * This method gets a LiveData list of species with common, scientific, and alternative names
-     * that include the passed string pattern.
-     * @param pattern the substring being searched for
+     * This method gets a LiveData of the species that has the scientific name given
+     * @param pattern the scientific name being searched for
      * @return a LiveData object with a list of Species that have names that match the pattern
      */
     public LiveData<Species> getSpeciesBySciName(String pattern) {
         return repository.getSpeciesBySciName(pattern);
+    }
+
+    /**
+     * This method gets a LiveData of the species that has the id given
+     * @param id the substring being searched for
+     * @return a LiveData object with a list of Species that have names that match the pattern
+     */
+    public LiveData<Species> getSpeciesById(long id) {
+        return repository.getSpeciesById(id);
     }
 
     public LiveData<List<Sighting>> getSpeciesSightings(Long speciesId){

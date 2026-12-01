@@ -2,7 +2,10 @@ package com.example.mammaldex.view.fragments;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.mammaldex.MammalDexApp;
 import com.example.mammaldex.R;
+
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,9 +14,12 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mammaldex.model.database.entities.Sighting;
 import com.example.mammaldex.model.database.local.AppDatabase;
+import com.example.mammaldex.viewModels.SpeciesViewModel;
+import com.example.mammaldex.viewModels.SpeciesViewModelFactory;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -25,11 +31,13 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicReference;
 
 
 public class MapFragment extends Fragment implements OnMapReadyCallback{
 
 
+    private SpeciesViewModel viewModel;
     private GoogleMap googleMap;
 
     // Executes database operations on a background thread.
@@ -50,6 +58,9 @@ public class MapFragment extends Fragment implements OnMapReadyCallback{
     public void onViewCreated(@NonNull View view,
                               @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        //Set the view model to connect to the database
+        MammalDexApp app = (MammalDexApp) requireActivity().getApplication();
+        viewModel = new ViewModelProvider(this, new SpeciesViewModelFactory(app.getRepository())).get(SpeciesViewModel.class);
 
         // Find the Google Maps fragment declared in fragment_map.xml.
         SupportMapFragment mapFragment =
@@ -82,7 +93,7 @@ public class MapFragment extends Fragment implements OnMapReadyCallback{
     private void loadSightings() {
 
         // Get the context before starting the background operation.
-        android.content.Context context = requireContext();
+        Context context = requireContext();
 
         databaseExecutor.execute(() -> {
 
@@ -143,12 +154,15 @@ public class MapFragment extends Fragment implements OnMapReadyCallback{
             // Convert coordinates into a Google Maps location.
             LatLng location = new LatLng(latitude, longitude);
 
-            // Add a marker at the sighting's location.
-            googleMap.addMarker(
-                    new MarkerOptions()
-                            .position(location)
-                            .title("Mammal Sighting")
-            );
+            viewModel.getSpeciesById(sighting.speciesId).observe(getViewLifecycleOwner(), species -> {
+                if (species != null) {
+                    googleMap.addMarker(
+                            new MarkerOptions()
+                                    .position(location)
+                                    .title(species.getName())
+                    );
+                }
+            });
 
             boundsBuilder.include(location);
 

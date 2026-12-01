@@ -103,7 +103,7 @@ public class Repository {
         return speciesDao.getBySciName(name);
     }
 
-    public Species getSpeciesById(int id){
+    public LiveData<Species> getSpeciesById(long id){
         return speciesDao.getById(id);
     }
 
