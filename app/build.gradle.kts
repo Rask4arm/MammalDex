@@ -1,7 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
 }
+// Load the secrets.properties file.
+val secretsProperties = Properties()
+
+val secretsFile = rootProject.file("secret.properties")
+
+if (secretsFile.exists()) {
+    secretsFile.inputStream().use {
+        secretsProperties.load(it)
+    }
+}
+
+// Retrieve the Google Maps API key.
+val mapsApiKey = secretsProperties.getProperty("MAPS_API_KEY", "")
 
 android {
     namespace = "com.example.mammaldex"
@@ -23,6 +38,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {
@@ -65,4 +81,5 @@ dependencies {
     implementation("com.google.android.gms:play-services-location:21.4.0")
     implementation("androidx.lifecycle:lifecycle-livedata:2.9.4")
     implementation("androidx.work:work-runtime:2.10.5")
+    implementation("com.google.android.gms:play-services-maps:20.0.0")
 }
