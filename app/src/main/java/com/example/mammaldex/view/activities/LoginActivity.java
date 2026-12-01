@@ -93,8 +93,8 @@ public class LoginActivity extends AppCompatActivity {
         String passwordTrimmed = binding.inputPassword.getText().toString().trim();
         return isValidEmail(emailTrimmed) && isValidPassword(passwordTrimmed);
     }
-  
-  
+
+
     private void signIn() {
         loading(true);
 
@@ -120,7 +120,7 @@ public class LoginActivity extends AppCompatActivity {
         });
 
     }
- 
+
 
     /**
      * This method validates that the user entered a validly formatted email address.

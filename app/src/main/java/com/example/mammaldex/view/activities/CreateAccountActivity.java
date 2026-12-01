@@ -183,7 +183,7 @@ public class CreateAccountActivity extends AppCompatActivity {
         }
         return true;
     }
-  
+
 
     /**
      * This method validates that the user entered a validly formatted email address.
@@ -282,13 +282,13 @@ public class CreateAccountActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
     }
 
-  /**
-    * creates the firebase instance connection and attempts to save the input information to firestore
-    */
+    /**
+     * creates the firebase instance connection and attempts to save the input information to firestore
+     */
     private void signUp(){
         //check loading
         loading(true);
-      
+
         //post to firebase
         SyncLogic logic = new SyncLogic(getApplicationContext());
 
@@ -304,7 +304,7 @@ public class CreateAccountActivity extends AppCompatActivity {
                             highlightInputField(binding.inputEmail, TriState.TRUE);
                             highlightInputField(binding.inputPassword, TriState.TRUE);
                             highlightInputField(binding.inputConfirmPassword, TriState.TRUE);
-                          
+
                             Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             SyncScheduler.schedulePeriodicSync(getApplicationContext());
