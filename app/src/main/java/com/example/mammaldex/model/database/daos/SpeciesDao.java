@@ -343,5 +343,8 @@ public interface SpeciesDao {
 
     @Query("SELECT * FROM species WHERE documentId = :documentId")
     Species getByDocumentId(String documentId);
+
+    @Query("UPDATE species SET seen = 0 WHERE seen = 1")
+    void wipeSeen();
 }
 
