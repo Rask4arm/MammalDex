@@ -1,5 +1,8 @@
 package com.example.mammaldex.view;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
@@ -189,6 +192,14 @@ public class DexViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         //Get the species object from Dex object
         Species currentSpecies = currentItem.getSpecies();
+
+        if (currentSpecies.getSeen() == 1) {
+            holder.binding.checkmark.setVisibility(VISIBLE);
+        }
+
+        if (currentSpecies.getSeen() == 0) {
+            holder.binding.checkmark.setVisibility(INVISIBLE);
+        }
 
         //Get the species URL for the image
         String endUrl = capitalize(currentSpecies.getSciName());

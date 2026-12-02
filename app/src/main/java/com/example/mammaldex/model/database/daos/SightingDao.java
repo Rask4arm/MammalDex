@@ -52,5 +52,11 @@ public interface SightingDao {
             " updated_at = :updatedAt"+
             " WHERE species_id = :speciesId")
     void update(Long speciesId, String documentId, double longitude, double latitude, String syncStatus, String updatedAt);
+
+    /**
+     * This method prototype deletes all rows in the "sighting" table.
+     */
+    @Query("DELETE FROM sighting")
+    void deleteAll();
 }
 

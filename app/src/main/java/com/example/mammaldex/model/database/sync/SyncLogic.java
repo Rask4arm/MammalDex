@@ -246,6 +246,9 @@ public class SyncLogic {
                             return;
                         }
 
+                        executor.execute(() -> {
+                            speciesDao.wipeSeen();
+                        });
                         for(DocumentSnapshot documents : task.getResult()){
                             executor.execute(() -> {
                                 speciesDao.update(documents.getLong(Constants.KEY_SPECIES_ID),
@@ -281,6 +284,10 @@ public class SyncLogic {
                             callback.onComplete(true);
                             return;
                         }
+
+                        executor.execute(() -> {
+                            sightingDao.deleteAll();
+                        });
 
                         for(DocumentSnapshot documents : task.getResult()){
                             executor.execute(() -> {
