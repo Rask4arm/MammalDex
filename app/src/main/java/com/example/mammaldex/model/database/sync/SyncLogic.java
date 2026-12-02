@@ -283,26 +283,24 @@ public class SyncLogic {
                         }
 
                         for(DocumentSnapshot documents : task.getResult()){
-                            Sighting sighting = sightingDao.getByDocumentId(documents.getId());
-                            if(sighting == null) {
-                                executor.execute(() -> {
-                                    sightingDao.update(documents.getLong(Constants.KEY_SPECIES_ID),
-                                            documents.getId(),
-                                            documents.getDouble(Constants.KEY_LONGITUDE),
-                                            documents.getDouble(Constants.KEY_LATITUDE),
-                                            documents.getString(Constants.KEY_SYNC_STATUS),
-                                            documents.getString(Constants.KEY_UPDATED_AT));
-                                });
-                            } else {
-                                executor.execute(() -> {
-                                    sightingDao.insert(documents.getId(),
-                                            documents.getLong(Constants.KEY_SPECIES_ID),
-                                            documents.getDouble(Constants.KEY_LONGITUDE),
-                                            documents.getDouble(Constants.KEY_LATITUDE),
-                                            documents.getString(Constants.KEY_SYNC_STATUS),
-                                            documents.getString(Constants.KEY_UPDATED_AT));
-                                });
-                            }
+                            executor.execute(() -> {
+                                Sighting sighting = sightingDao.getByDocumentId(documents.getId());
+                                if(sighting != null) {
+                                        sightingDao.update(documents.getLong(Constants.KEY_SPECIES_ID),
+                                                documents.getId(),
+                                                documents.getDouble(Constants.KEY_LONGITUDE),
+                                                documents.getDouble(Constants.KEY_LATITUDE),
+                                                documents.getString(Constants.KEY_SYNC_STATUS),
+                                                documents.getString(Constants.KEY_UPDATED_AT));
+                                } else {
+                                        sightingDao.insert(documents.getId(),
+                                                documents.getLong(Constants.KEY_SPECIES_ID),
+                                                documents.getDouble(Constants.KEY_LONGITUDE),
+                                                documents.getDouble(Constants.KEY_LATITUDE),
+                                                documents.getString(Constants.KEY_SYNC_STATUS),
+                                                documents.getString(Constants.KEY_UPDATED_AT));
+                                }
+                            });
 
                         }
                         callback.onComplete(true);
