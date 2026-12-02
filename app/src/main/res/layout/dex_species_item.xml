@@ -32,6 +32,15 @@
             android:maxLines="3"
             android:fontFamily="@font/title_font"/>
 
+        <ImageView
+            android:id="@+id/checkmark"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_gravity="center"
+            android:background="@drawable/icon_checkmark"/>
+
+
+
         <FrameLayout
             android:layout_width="140dp"
             android:layout_height="match_parent"
