@@ -22,6 +22,7 @@
         android:id="@+id/usernameTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:text="Username"
         android:textAlignment="center"
         android:textSize="32sp"
@@ -42,6 +43,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.75"
+            android:layout_marginTop="20dp"
             android:text="@string/btn_about_us"
             android:textSize="26sp"
             style="@style/button_style"
@@ -82,6 +84,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="0.3"
             android:text="Last Synced"
+            android:textStyle="bold"
             android:textAlignment="center"/>
 
         <TextView
@@ -89,7 +92,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.3"
-            android:text="Insert Data"
+            android:text=""
             android:textAlignment="center"/>
 
     </LinearLayout>
