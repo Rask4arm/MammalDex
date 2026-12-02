@@ -46,4 +46,5 @@
     <string name="filter_field_order">Order:</string>
     <string name="filter_header">Filter Species By:</string>
     <string name="description_exit_btn">Exit Button</string>
+    <string name="sightings_map_title">Sightings Map</string>
 </resources>
